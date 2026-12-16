@@ -22,7 +22,7 @@ interface Props {
 }
 
 const FILTERS: Array<{ id: "all" | ExampleGroup; label: string; tone: string }> = [
-  { id: "all", label: "All Curated Examples", tone: "border-slate-600 text-slate-200" },
+  { id: "all", label: "All Curated Examples", tone: "border-slate-700 text-slate-200" },
   { id: "lstm_correct_rnn_wrong", label: "LSTM Wins", tone: "border-sky-500/40 text-sky-300" },
   { id: "both_correct", label: "Both Correct", tone: "border-emerald-500/40 text-emerald-300" },
   { id: "rnn_correct_lstm_wrong", label: "RNN Wins", tone: "border-orange-500/40 text-orange-300" },
@@ -65,31 +65,32 @@ export default function ErrorAnalysisTab({ payload, samples, onLoadIntoClassifie
 
   if (!payload || payload.examples.length === 0) {
     return (
-      <div className="space-y-5">
+      <div className="w-full space-y-5">
         <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-5 text-sm text-amber-100">
-          <div className="font-semibold text-amber-200">
-            Phase A Preview: Held Out Test Issues (Model Predictions Pending Phase B)
-          </div>
+          <div className="font-semibold text-amber-200">Held Out Test Issue Preview</div>
           <p className="mt-1 text-xs text-amber-100/80">
-            Once <code className="rounded bg-slate-900 px-1 py-0.5 font-mono">kaggle_outputs.zip</code> is synced,
-            this explorer displays categorized Basic RNN vs LSTM predictions (&ldquo;LSTM Wins&rdquo;, &ldquo;Both
-            Correct&rdquo;, &ldquo;RNN Wins&rdquo;, &ldquo;Both Struggled&rdquo;) with full probability distributions
-            and qualitative error explanations.
+            Sync trained evaluation outputs to explore categorized Basic RNN vs LSTM predictions and qualitative error
+            breakdowns.
           </p>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid w-full gap-5 md:grid-cols-2 2xl:grid-cols-3">
           {samples.map((s) => (
-            <div key={s.id} className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
-              <div className="flex items-start justify-between gap-2">
-                <span className="rounded-md border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 text-xs font-semibold text-sky-300">
-                  {s.true_label}
-                </span>
-                <span className="font-mono text-xs text-slate-400">{s.n_tokens} tokens</span>
+            <div
+              key={s.id}
+              className="flex flex-col justify-between rounded-2xl border border-slate-800/90 bg-slate-900/70 p-5 shadow-lg shadow-slate-950/40"
+            >
+              <div>
+                <div className="flex items-start justify-between gap-2">
+                  <span className="rounded-lg border border-sky-500/30 bg-sky-500/10 px-2.5 py-0.5 text-xs font-semibold text-sky-300">
+                    {s.true_label}
+                  </span>
+                  <span className="font-mono text-xs text-slate-400">{s.n_tokens} tokens</span>
+                </div>
+                <h3 className="mt-3 text-sm font-semibold text-white">{s.title}</h3>
+                <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-slate-400">{s.body}</p>
               </div>
-              <h3 className="mt-2.5 text-sm font-semibold text-white">{s.title}</h3>
-              <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-slate-400">{s.body}</p>
-              <div className="mt-3 flex items-center justify-between border-t border-slate-800 pt-2.5 text-xs">
+              <div className="mt-4 flex items-center justify-between border-t border-slate-800 pt-3 text-xs">
                 <a
                   href={s.url}
                   target="_blank"
@@ -124,9 +125,9 @@ export default function ErrorAnalysisTab({ payload, samples, onLoadIntoClassifie
   }
 
   return (
-    <div className="space-y-5">
+    <div className="w-full space-y-6">
       {/* Filter Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
+      <div className="flex w-full flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-800/90 bg-slate-900/70 p-4 sm:p-5 shadow-lg shadow-slate-950/40">
         <div className="flex flex-wrap items-center gap-2">
           <Filter className="h-4 w-4 text-slate-400" />
           {FILTERS.map((f) => {
@@ -137,46 +138,49 @@ export default function ErrorAnalysisTab({ payload, samples, onLoadIntoClassifie
                 key={f.id}
                 type="button"
                 onClick={() => setFilter(f.id)}
-                className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
+                className={`rounded-xl border px-3 py-1.5 text-xs font-medium transition ${
                   active
                     ? "border-sky-400 bg-sky-500/20 text-white"
-                    : `${f.tone} bg-slate-950/60 hover:bg-slate-800`
+                    : `${f.tone} bg-slate-950/70 hover:bg-slate-800`
                 }`}
               >
                 {f.label}
                 {totalTestCount !== null && (
-                  <span className="ml-1.5 font-mono text-[11px] opacity-75">({totalTestCount} in test)</span>
+                  <span className="ml-1.5 font-mono text-[11px] opacity-75">({totalTestCount})</span>
                 )}
               </button>
             );
           })}
         </div>
 
-        <div className="relative min-w-[220px] flex-1 sm:max-w-xs">
+        <div className="relative min-w-[240px] flex-1 sm:max-w-sm">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Filter by repo, label, or text..."
-            className="w-full rounded-xl border border-slate-700 bg-slate-950/80 py-1.5 pl-8 pr-3 text-xs text-white placeholder-slate-500 focus:border-sky-500 focus:outline-none"
+            placeholder="Filter by repository, category, or text..."
+            className="w-full rounded-xl border border-slate-700/90 bg-slate-950/85 py-2 pl-9 pr-3 text-xs text-white placeholder-slate-500 focus:border-sky-500 focus:outline-none"
           />
         </div>
       </div>
 
-      {/* Curated Example Cards */}
-      <div className="grid gap-4 lg:grid-cols-2">
+      {/* Curated Example Cards (100% full width responsive grid) */}
+      <div className="grid w-full gap-5 lg:grid-cols-2 2xl:grid-cols-3">
         {filtered.map((ex) => {
           const badge = GROUP_BADGE[ex.group];
           return (
-            <div key={ex.id} className="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+            <div
+              key={ex.id}
+              className="flex flex-col justify-between rounded-2xl border border-slate-800/90 bg-slate-900/70 p-5 sm:p-6 shadow-lg shadow-slate-950/40"
+            >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${badge.cls}`}>
                       {badge.label}
                     </span>
-                    <span className="rounded-md border border-slate-700 bg-slate-950 px-2 py-0.5 text-[11px] font-medium text-slate-200">
+                    <span className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-0.5 text-[11px] font-medium text-slate-200">
                       True: {ex.true_label}
                     </span>
                   </div>
@@ -185,10 +189,9 @@ export default function ErrorAnalysisTab({ payload, samples, onLoadIntoClassifie
                   </span>
                 </div>
 
-                <h3 className="mt-3 text-sm font-semibold text-white">{ex.title}</h3>
+                <h3 className="mt-3 text-sm font-semibold leading-snug text-white">{ex.title}</h3>
                 <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-slate-400">{ex.text_preview}</p>
 
-                {/* Model Comparison Boxes */}
                 <div className="mt-4 grid grid-cols-2 gap-3">
                   {(
                     [
@@ -196,7 +199,7 @@ export default function ErrorAnalysisTab({ payload, samples, onLoadIntoClassifie
                       { key: "lstm", title: "LSTM", detail: ex.lstm, color: "text-sky-300" },
                     ] as const
                   ).map((m) => (
-                    <div key={m.key} className="rounded-xl border border-slate-800 bg-slate-950/70 p-3">
+                    <div key={m.key} className="rounded-xl border border-slate-800/90 bg-slate-950/75 p-3">
                       <div className="flex items-center justify-between text-[11px]">
                         <span className={`font-semibold ${m.color}`}>{m.title}</span>
                         {m.detail.correct ? (
@@ -218,13 +221,12 @@ export default function ErrorAnalysisTab({ payload, samples, onLoadIntoClassifie
                   ))}
                 </div>
 
-                {/* Error Analysis Explanation */}
-                <div className="mt-3 rounded-xl border border-slate-800/80 bg-slate-950/50 p-3 text-xs leading-relaxed text-slate-300">
+                <div className="mt-3.5 rounded-xl border border-slate-800/80 bg-slate-950/60 p-3 text-xs leading-relaxed text-slate-300">
                   {ex.analysis}
                 </div>
               </div>
 
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 pt-3 text-xs">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 pt-3.5 text-xs">
                 <a
                   href={ex.url}
                   target="_blank"

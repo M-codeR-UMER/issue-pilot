@@ -2,7 +2,7 @@
 
 **Full Name:** Muhammad Alber  
 **Student ID:** su92-bscsm-f23-353  
-**Section:** BSCS-6A
+**Section:** BSCS-7A
 
 **Target Runtime:** 4.5 to 5.5 minutes  
 **Recording Setup:** 1080p screen capture showing slides, Kaggle notebook/plots, and the live Vercel web demo in an incognito browser tab.

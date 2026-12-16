@@ -2,7 +2,7 @@
 
 **Full Name:** Muhammad Alber  
 **Student ID:** su92-bscsm-f23-353  
-**Section:** BSCS-6A
+**Section:** BSCS-7A
 
 [![PyTorch](https://img.shields.io/badge/PyTorch-From%20Scratch-ee4c2c?logo=pytorch)](notebooks/train_rnn_vs_lstm_kaggle.ipynb)
 [![Next.js](https://img.shields.io/badge/Next.js-Vercel%20Demo-000000?logo=nextdotjs)](web/)
@@ -17,11 +17,12 @@
 
 | Deliverable | Link |
 |---|---|
-| Live Interactive Demo (Vercel) | `[PENDING: Add Vercel URL after Phase B deployment]` |
-| Kaggle GPU Training Notebook | `[PENDING: Add public Kaggle Notebook URL after GPU run]` |
-| Kaggle Dataset | `[PENDING: Add public Kaggle Dataset URL (issue-pilot-dataset)]` |
-| GitHub Repository | `[PENDING: Add public GitHub repository URL]` |
-| Demo Walkthrough Video (YouTube) | `[PENDING: Add YouTube presentation URL]` |
+| Live Interactive Demo (Vercel) | https://issuepilot-six.vercel.app |
+| GitHub Repository | https://github.com/M-codeR-UMER/issue-pilot |
+| Kaggle GPU Training Notebook | https://www.kaggle.com/code/albermalikmalber/issue-pilot-rnn-vs-lstm-from-scratch |
+| Kaggle Dataset | https://www.kaggle.com/datasets/albermalikmalber/issue-pilot-dataset/data |
+| Presentation Slides (PowerPoint) | [docs/Issue_Pilot_Presentation.pptx](docs/Issue_Pilot_Presentation.pptx) |
+| Demo Walkthrough Video (YouTube) | `[Add YouTube link after publishing]` |
 
 ---
 
@@ -39,24 +40,30 @@
 ```text
 issue-pilot/
 ├── data/
-│   ├── raw/                             # Raw fetched GitHub JSON/CSV per repository
+│   ├── raw/                             # Raw fetched GitHub JSON/CSV per repository (gitignored)
 │   ├── processed/                       # train.csv, val.csv, test.csv, dataset_stats.json
-│   └── DATA_CARD.md                     # Auto generated dataset card & cleaning documentation
+│   ├── DATA_CARD.md                     # Auto generated dataset card & cleaning documentation
+│   └── KAGGLE_DATASET_CARD.md           # Complete Kaggle Dataset metadata & schema guide
 ├── scripts/
 │   ├── label_mapping.py                 # Deterministic raw label -> canonical category rules
 │   ├── text_preprocessing.py            # Shared UTF-8 text cleaning & word tokenizer
 │   ├── collect_issues.py                # Paginated GitHub CLI issue collector
 │   ├── prepare_dataset.py               # Cleaning, deduplication, stratified 70/15/15 split
+│   ├── run_kaggle_pipeline.py           # Optional Kaggle CLI automation script
 │   └── sync_kaggle_outputs.py           # Syncs Kaggle artifacts into models/, results/, web/
 ├── notebooks/
 │   └── train_rnn_vs_lstm_kaggle.ipynb   # Self contained Kaggle GPU training & ONNX export
-├── models/                              # Synced Phase B weights (.pt), ONNX (.onnx), vocab.json
-├── results/                             # Synced Phase B metrics, history, predictions, plots/
+├── models/                              # Trained PyTorch weights (.pt), ONNX (.onnx), vocab.json
+├── results/                             # Test metrics, training history, predictions, plots/
 ├── web/                                 # Next.js (App Router + Tailwind + onnxruntime-web) demo
 ├── docs/
 │   ├── report.md                        # Technical academic report
-│   ├── presentation_script.md           # 4 to 6 minute narrated walkthrough script
+│   ├── Issue_Pilot_Presentation.pptx    # Narrated YouTube slide deck (PowerPoint)
+│   ├── slides.md                        # Markdown source for the PowerPoint slides
+│   ├── presentation_script.md           # 5 minute narrated walkthrough script
+│   ├── muse_ai_video_prompt.md          # Complete muse.ai demo video creation prompt
 │   └── linkedin_post.md                 # Publication draft for LinkedIn
+├── LICENSE
 ├── requirements.txt
 └── README.md
 ```

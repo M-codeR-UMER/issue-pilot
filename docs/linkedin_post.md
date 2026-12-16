@@ -1,4 +1,4 @@
-# LinkedIn Post Draft (Update Placeholders After Phase B)
+# LinkedIn Post Draft
 
 I built **Issue Pilot**, an end to end Deep Learning sequence classification system that triages real GitHub repository issues by training a **Basic RNN** and an **LSTM completely from scratch** in PyTorch and deploying both models directly in the browser on Vercel!
 
@@ -12,9 +12,10 @@ I built **Issue Pilot**, an end to end Deep Learning sequence classification sys
 * **Client Side ONNX Inference on Vercel:** Exported both trained PyTorch checkpoints to ONNX (opset 14), verified `100%` prediction agreement against PyTorch (`max logit diff ~3e-6`), and built a Next.js + Tailwind app running both models live in WebAssembly with zero backend cost.
 
 ### Explore the Project:
-* Live Interactive Demo (Vercel): `[INSERT VERCEL LINK]`
-* GitHub Repository (Full Pipeline & Docs): `[INSERT GITHUB LINK]`
-* Kaggle GPU Training Notebook: `[INSERT KAGGLE LINK]`
+* Live Interactive Demo (Vercel): https://issuepilot-six.vercel.app
+* GitHub Repository (Full Pipeline & Docs): https://github.com/M-codeR-UMER/issue-pilot
+* Kaggle GPU Training Notebook: https://www.kaggle.com/code/albermalikmalber/issue-pilot-rnn-vs-lstm-from-scratch
+* Kaggle Dataset (4,186 Cleaned GitHub Issues): https://www.kaggle.com/datasets/albermalikmalber/issue-pilot-dataset/data
 * 5 Minute Video Walkthrough (YouTube): `[INSERT YOUTUBE LINK]`
 
 *(Attach screenshot: side by side Live Classifier prediction + Model Comparison curves from the Vercel app.)*
