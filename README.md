@@ -140,11 +140,25 @@ Both models were trained from scratch on identical splits (`2,928` train / `629`
 | Long (`129` to `256`) | 180 | 36.67% / 28.92% | **59.44% / 54.34%** | **+25.42 pts** |
 | Very long (`> 256`, truncated) | 117 | 23.08% / 15.61% | **37.61% / 33.77%** | +18.15 pts |
 
-### Key Takeaways & Plots
+### Final Verdict & Key Findings
 
-* **LSTM outperforms Basic RNN on all 7 categories**, winning `163` held out issues where the Basic RNN failed versus only `56` where Basic RNN beat LSTM (`167` both correct, `243` both wrong).
-* **Long range dependency proof:** Basic RNN Macro F1 drops from `34.36%` (Medium) to `28.92%` (Long) and collapses to `15.61%` on Very Long issues, whereas LSTM peaks on Long issues (`54.34%` Macro F1, `59.44%` accuracy), a `+25.42` point advantage.
-* Generated visualizations live in `results/plots/`: [loss_curves.png](results/plots/loss_curves.png), [f1_curves.png](results/plots/f1_curves.png), [confusion_matrices.png](results/plots/confusion_matrices.png), and [length_performance.png](results/plots/length_performance.png).
+> **Winner: 2 Layer LSTM (`nn.LSTM`) — Decisive Victory Across Every Metric, Category, and Sequence Length**
+
+| Verdict Dimension | Basic RNN (`nn.RNN`) | LSTM (`nn.LSTM`) | Final Assessment |
+|---|---|---|---|
+| **Overall Generalization** | `30.75%` Macro F1 / `35.45%` Acc | **`50.65%` Macro F1 / `52.46%` Acc** | **LSTM wins by `+19.90` Macro F1 pts** (`+64.7%` relative gain) |
+| **Category Coverage** | Struggles on Performance (`12.7%`) & Enhancement (`13.2%`) | **Wins 7 out of 7 categories** (Documentation `62.3%`, Bug `55.8%`, Performance `50.0%`) | Clear architectural superiority across all classes |
+| **Long Context Retention** | Degrades to `28.92%` (Long) & collapses to `15.61%` (Very Long) | **Peaks on Long issues (`54.34%` F1 / `59.44%` Acc)** | Direct empirical proof of gated cell highway overcoming vanishing gradients |
+| **Head to Head Test Wins** | `56` solo wins (`8.9%`) | **`163` solo wins (`25.9%`)** | **2.91x more solo wins** (`167` both correct, `243` both wrong) |
+| **Efficiency & Cost** | `1.54M` params, `33.7 s` GPU, `6.15 MB` ONNX | `1.73M` params (`+12.9%`), `33.2 s` GPU, `6.94 MB` ONNX | Virtually identical training time and browser footprint for a massive accuracy leap |
+| **Production Browser Parity** | `100.0%` argmax agreement (`2.86e-06` diff) | `100.0%` argmax agreement (`3.19e-06` diff) | Exact PyTorch to WebAssembly ONNX fidelity verified on `64` held out issues |
+
+**Where Each Model Performed Well vs Struggled:**
+* **LSTM excels on long, multi paragraph technical issues** where critical intent in the opening title must be preserved across 150 to 256 tokens of reproduction steps or logs (for example `matplotlib/matplotlib#17674`, where Basic RNN falls for recency bias on a closing docs mention and predicts `Documentation`, while LSTM preserves the slow runtime signal and predicts `Performance` at `88.5%`).
+* **Basic RNN stays competitive only on short, keyword driven tickets** (`<= 64` tokens, such as `numpy/numpy#33545`), where simple lexical cues appear close to the sequence end.
+* **Shared Hard Ceiling (`243` both wrong):** Both architectures struggle most on **Enhancement vs Feature Request** (`29.8%` confusion) and real world maintainer label noise (for example `fastapi/sqlmodel#399`, titled *"a very terribale bug"* yet labeled `question` by maintainers), as well as issues truncated past `256` tokens (`19.23%` of the corpus).
+
+**Visual Artifacts:** [loss_curves.png](results/plots/loss_curves.png) | [f1_curves.png](results/plots/f1_curves.png) | [confusion_matrices.png](results/plots/confusion_matrices.png) | [length_performance.png](results/plots/length_performance.png) | Full writeup in [Issue_Pilot_Technical_Report.docx](docs/Issue_Pilot_Technical_Report.docx).
 
 ---
 
@@ -174,7 +188,7 @@ python scripts/prepare_dataset.py --min-samples-per-class 50
 4. Click **Save Version -> Save & Run All**.
 5. Download `kaggle_outputs.zip` from the notebook Output tab into the `issue-pilot/` root directory.
 
-### 3. Sync Kaggle Outputs Locally (Phase B)
+### 3. Sync Kaggle Outputs Locally
 
 ```bash
 python scripts/sync_kaggle_outputs.py
