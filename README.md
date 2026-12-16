@@ -21,6 +21,7 @@
 | GitHub Repository | https://github.com/M-codeR-UMER/issue-pilot |
 | Kaggle GPU Training Notebook | https://www.kaggle.com/code/albermalikmalber/issue-pilot-rnn-vs-lstm-from-scratch |
 | Kaggle Dataset | https://www.kaggle.com/datasets/albermalikmalber/issue-pilot-dataset/data |
+| Technical Report (Word `.docx`) | [docs/Issue_Pilot_Technical_Report.docx](docs/Issue_Pilot_Technical_Report.docx) |
 | Presentation Slides (PowerPoint) | [docs/Issue_Pilot_Presentation.pptx](docs/Issue_Pilot_Presentation.pptx) |
 | Demo Walkthrough Video (YouTube) | https://youtu.be/cDBJT4Rz_9g |
 
@@ -50,14 +51,16 @@ issue-pilot/
 │   ├── collect_issues.py                # Paginated GitHub CLI issue collector
 │   ├── prepare_dataset.py               # Cleaning, deduplication, stratified 70/15/15 split
 │   ├── run_kaggle_pipeline.py           # Optional Kaggle CLI automation script
-│   └── sync_kaggle_outputs.py           # Syncs Kaggle artifacts into models/, results/, web/
+│   ├── sync_kaggle_outputs.py           # Syncs Kaggle artifacts into models/, results/, web/
+│   └── build_technical_report.py        # Builds docs/Issue_Pilot_Technical_Report.docx via python-docx
 ├── notebooks/
 │   └── train_rnn_vs_lstm_kaggle.ipynb   # Self contained Kaggle GPU training & ONNX export
 ├── models/                              # Trained PyTorch weights (.pt), ONNX (.onnx), vocab.json
 ├── results/                             # Test metrics, training history, predictions, plots/
 ├── web/                                 # Next.js (App Router + Tailwind + onnxruntime-web) demo
 ├── docs/
-│   ├── report.md                        # Technical academic report
+│   ├── Issue_Pilot_Technical_Report.docx # Complete 8 part technical report (Microsoft Word)
+│   ├── report.md                        # Markdown technical report
 │   ├── Issue_Pilot_Presentation.pptx    # Narrated YouTube slide deck (PowerPoint)
 │   ├── slides.md                        # Markdown source for the PowerPoint slides
 │   ├── presentation_script.md           # 5 minute narrated walkthrough script
