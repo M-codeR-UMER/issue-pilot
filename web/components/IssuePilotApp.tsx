@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { BarChart3, Database, Download, ExternalLink, FileText, GitBranch, Layers, NotebookText, PlayCircle, SearchCode, Sparkles } from "lucide-react";
+import { BarChart3, Database, Download, ExternalLink, FileText, GitBranch, Layers, NotebookText, Package, PlayCircle, SearchCode, Sparkles } from "lucide-react";
 import ArchitectureDatasetTab from "./ArchitectureDatasetTab";
 import ComparisonDashboardTab from "./ComparisonDashboardTab";
 import ErrorAnalysisTab from "./ErrorAnalysisTab";
@@ -26,6 +26,11 @@ const PROJECT_LINKS: Array<{
     label: "GitHub",
     href: "https://github.com/M-codeR-UMER/issue-pilot",
     icon: GitBranch,
+  },
+  {
+    label: "Model Weights (v1.0.0)",
+    href: "https://github.com/M-codeR-UMER/issue-pilot/releases/tag/v1.0.0",
+    icon: Package,
   },
   {
     label: "Kaggle Notebook",

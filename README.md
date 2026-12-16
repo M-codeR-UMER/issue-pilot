@@ -5,9 +5,10 @@
 **Section:** BSCS-7A
 
 [![PyTorch](https://img.shields.io/badge/PyTorch-From%20Scratch-ee4c2c?logo=pytorch)](notebooks/train_rnn_vs_lstm_kaggle.ipynb)
-[![Next.js](https://img.shields.io/badge/Next.js-Vercel%20Demo-000000?logo=nextdotjs)](web/)
-[![ONNX Runtime Web](https://img.shields.io/badge/Inference-ONNX%20Runtime%20Web-005ced)](web/)
-[![Dataset](https://img.shields.io/badge/Dataset-Self%20Collected%20via%20gh-24292e)](data/DATA_CARD.md)
+[![Next.js](https://img.shields.io/badge/Next.js-Vercel%20Demo-000000?logo=nextdotjs)](https://issuepilot-six.vercel.app)
+[![ONNX Runtime Web](https://img.shields.io/badge/Inference-ONNX%20Runtime%20Web-005ced)](https://issuepilot-six.vercel.app)
+[![Release v1.0.0](https://img.shields.io/badge/Model%20Weights-Release%20v1.0.0-2da44e?logo=github)](https://github.com/M-codeR-UMER/issue-pilot/releases/tag/v1.0.0)
+[![Dataset](https://img.shields.io/badge/Dataset-Self%20Collected%20via%20gh-24292e)](https://www.kaggle.com/datasets/albermalikmalber/issue-pilot-dataset/data)
 
 **Issue Pilot** is an end to end Deep Learning sequence classification project that predicts the software engineering category of GitHub repository issues (title + body token sequences). It compares a **Basic RNN (`nn.RNN`)** and an **LSTM (`nn.LSTM`)** trained **entirely from scratch** in PyTorch on a self collected dataset of labeled GitHub issues, and deploys both trained models directly in the browser via **ONNX Runtime Web** on **Vercel**.
 
@@ -19,6 +20,7 @@
 |---|---|
 | Live Interactive Demo (Vercel) | https://issuepilot-six.vercel.app |
 | GitHub Repository | https://github.com/M-codeR-UMER/issue-pilot |
+| GitHub Releases (Model Weights `v1.0.0`) | https://github.com/M-codeR-UMER/issue-pilot/releases/tag/v1.0.0 |
 | Kaggle GPU Training Notebook | https://www.kaggle.com/code/albermalikmalber/issue-pilot-rnn-vs-lstm-from-scratch |
 | Kaggle Dataset | https://www.kaggle.com/datasets/albermalikmalber/issue-pilot-dataset/data |
 | Technical Report (Word `.docx`) | [docs/Issue_Pilot_Technical_Report.docx](docs/Issue_Pilot_Technical_Report.docx) |

@@ -5,6 +5,7 @@
 **Section:** BSCS-7A  
 **Live Demo:** https://issuepilot-six.vercel.app  
 **GitHub Repository:** https://github.com/M-codeR-UMER/issue-pilot  
+**Model Weights Release (`v1.0.0`):** https://github.com/M-codeR-UMER/issue-pilot/releases/tag/v1.0.0  
 **Kaggle Notebook:** https://www.kaggle.com/code/albermalikmalber/issue-pilot-rnn-vs-lstm-from-scratch  
 **Kaggle Dataset:** https://www.kaggle.com/datasets/albermalikmalber/issue-pilot-dataset/data  
 **Demo Video (YouTube):** https://youtu.be/cDBJT4Rz_9g

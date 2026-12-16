@@ -480,6 +480,7 @@ def build_title_block(doc: Document, stats: dict, metrics: dict) -> None:
         ["Dataset Snapshot", f"{stats['n_total']:,} cleaned issues ({len(stats['classes'])} classes, {len(stats['per_repo'])} OSS repositories, Seed {stats['seed']})"],
         ["Live Web Demo (Vercel)", "https://issuepilot-six.vercel.app"],
         ["GitHub Repository", "https://github.com/M-codeR-UMER/issue-pilot"],
+        ["Model Weights Release (v1.0.0)", "https://github.com/M-codeR-UMER/issue-pilot/releases/tag/v1.0.0"],
         ["Kaggle Training Notebook", "https://www.kaggle.com/code/albermalikmalber/issue-pilot-rnn-vs-lstm-from-scratch"],
         ["Kaggle Public Dataset", "https://www.kaggle.com/datasets/albermalikmalber/issue-pilot-dataset/data"],
         ["Demo Presentation Video", "https://youtu.be/cDBJT4Rz_9g"],
