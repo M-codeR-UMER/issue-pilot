@@ -22,7 +22,7 @@
 | Kaggle GPU Training Notebook | https://www.kaggle.com/code/albermalikmalber/issue-pilot-rnn-vs-lstm-from-scratch |
 | Kaggle Dataset | https://www.kaggle.com/datasets/albermalikmalber/issue-pilot-dataset/data |
 | Presentation Slides (PowerPoint) | [docs/Issue_Pilot_Presentation.pptx](docs/Issue_Pilot_Presentation.pptx) |
-| Demo Walkthrough Video (YouTube) | `[Add YouTube link after publishing]` |
+| Demo Walkthrough Video (YouTube) | https://youtu.be/cDBJT4Rz_9g |
 
 ---
 

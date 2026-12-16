@@ -6,7 +6,8 @@
 **Live Demo:** https://issuepilot-six.vercel.app  
 **GitHub Repository:** https://github.com/M-codeR-UMER/issue-pilot  
 **Kaggle Notebook:** https://www.kaggle.com/code/albermalikmalber/issue-pilot-rnn-vs-lstm-from-scratch  
-**Kaggle Dataset:** https://www.kaggle.com/datasets/albermalikmalber/issue-pilot-dataset/data
+**Kaggle Dataset:** https://www.kaggle.com/datasets/albermalikmalber/issue-pilot-dataset/data  
+**Demo Video (YouTube):** https://youtu.be/cDBJT4Rz_9g
 
 ---
 

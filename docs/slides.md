@@ -99,4 +99,5 @@ date: "December 2026"
 * **GitHub Repository:** https://github.com/M-codeR-UMER/issue-pilot
 * **Kaggle GPU Notebook:** https://www.kaggle.com/code/albermalikmalber/issue-pilot-rnn-vs-lstm-from-scratch
 * **Kaggle Dataset:** https://www.kaggle.com/datasets/albermalikmalber/issue-pilot-dataset/data
+* **Demo Video (YouTube):** https://youtu.be/cDBJT4Rz_9g
 * **Author:** Muhammad Alber (`su92-bscsm-f23-353`, BSCS-7A)

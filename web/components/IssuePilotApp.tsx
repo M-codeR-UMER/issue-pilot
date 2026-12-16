@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { BarChart3, Database, ExternalLink, GitBranch, Layers, NotebookText, SearchCode, Sparkles } from "lucide-react";
+import { BarChart3, Database, ExternalLink, GitBranch, Layers, NotebookText, PlayCircle, SearchCode, Sparkles } from "lucide-react";
 import ArchitectureDatasetTab from "./ArchitectureDatasetTab";
 import ComparisonDashboardTab from "./ComparisonDashboardTab";
 import ErrorAnalysisTab from "./ErrorAnalysisTab";
@@ -31,6 +31,11 @@ const PROJECT_LINKS = [
     label: "Dataset",
     href: "https://www.kaggle.com/datasets/albermalikmalber/issue-pilot-dataset/data",
     icon: Database,
+  },
+  {
+    label: "Demo Video",
+    href: "https://youtu.be/cDBJT4Rz_9g",
+    icon: PlayCircle,
   },
 ];
 

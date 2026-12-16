@@ -16,7 +16,7 @@ I built **Issue Pilot**, an end to end Deep Learning sequence classification sys
 * GitHub Repository (Full Pipeline & Docs): https://github.com/M-codeR-UMER/issue-pilot
 * Kaggle GPU Training Notebook: https://www.kaggle.com/code/albermalikmalber/issue-pilot-rnn-vs-lstm-from-scratch
 * Kaggle Dataset (4,186 Cleaned GitHub Issues): https://www.kaggle.com/datasets/albermalikmalber/issue-pilot-dataset/data
-* 5 Minute Video Walkthrough (YouTube): `[INSERT YOUTUBE LINK]`
+* 5 Minute Video Walkthrough (YouTube): https://youtu.be/cDBJT4Rz_9g
 
 *(Attach screenshot: side by side Live Classifier prediction + Model Comparison curves from the Vercel app.)*
 
