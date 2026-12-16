@@ -50,7 +50,6 @@ issue-pilot/
 │   ├── text_preprocessing.py            # Shared UTF-8 text cleaning & word tokenizer
 │   ├── collect_issues.py                # Paginated GitHub CLI issue collector
 │   ├── prepare_dataset.py               # Cleaning, deduplication, stratified 70/15/15 split
-│   ├── run_kaggle_pipeline.py           # Optional Kaggle CLI automation script
 │   ├── sync_kaggle_outputs.py           # Syncs Kaggle artifacts into models/, results/, web/
 │   └── build_technical_report.py        # Builds docs/Issue_Pilot_Technical_Report.docx via python-docx
 ├── notebooks/
@@ -63,9 +62,7 @@ issue-pilot/
 │   ├── report.md                        # Markdown technical report
 │   ├── Issue_Pilot_Presentation.pptx    # Narrated YouTube slide deck (PowerPoint)
 │   ├── slides.md                        # Markdown source for the PowerPoint slides
-│   ├── presentation_script.md           # 5 minute narrated walkthrough script
-│   ├── muse_ai_video_prompt.md          # Complete muse.ai demo video creation prompt
-│   └── linkedin_post.md                 # Publication draft for LinkedIn
+│   └── presentation_script.md           # 5 minute narrated walkthrough script
 ├── LICENSE
 ├── requirements.txt
 └── README.md
