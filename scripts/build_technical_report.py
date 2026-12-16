@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
 from pathlib import Path
 
 from docx import Document
@@ -1086,7 +1087,10 @@ def main() -> None:
 
     OUT_DOCX.parent.mkdir(parents=True, exist_ok=True)
     doc.save(str(OUT_DOCX))
-    print(f"Generated {OUT_DOCX} ({OUT_DOCX.stat().st_size / 1e6:.2f} MB)")
+    web_copy = ROOT / "web" / "public" / "artifacts" / OUT_DOCX.name
+    web_copy.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(OUT_DOCX, web_copy)
+    print(f"Generated {OUT_DOCX} ({OUT_DOCX.stat().st_size / 1e6:.2f} MB) and synced to {web_copy}")
 
 
 if __name__ == "__main__":

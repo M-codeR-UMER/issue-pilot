@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { BarChart3, Database, ExternalLink, FileText, GitBranch, Layers, NotebookText, PlayCircle, SearchCode, Sparkles } from "lucide-react";
+import { BarChart3, Database, Download, ExternalLink, FileText, GitBranch, Layers, NotebookText, PlayCircle, SearchCode, Sparkles } from "lucide-react";
 import ArchitectureDatasetTab from "./ArchitectureDatasetTab";
 import ComparisonDashboardTab from "./ComparisonDashboardTab";
 import ErrorAnalysisTab from "./ErrorAnalysisTab";
@@ -16,7 +16,12 @@ import type {
 
 type TabId = "classifier" | "comparison" | "errors" | "architecture";
 
-const PROJECT_LINKS = [
+const PROJECT_LINKS: Array<{
+  label: string;
+  href: string;
+  icon: typeof GitBranch;
+  downloadName?: string;
+}> = [
   {
     label: "GitHub",
     href: "https://github.com/M-codeR-UMER/issue-pilot",
@@ -34,8 +39,9 @@ const PROJECT_LINKS = [
   },
   {
     label: "Technical Report",
-    href: "https://github.com/M-codeR-UMER/issue-pilot/blob/master/docs/Issue_Pilot_Technical_Report.docx",
+    href: "/artifacts/Issue_Pilot_Technical_Report.docx",
     icon: FileText,
+    downloadName: "Issue_Pilot_Technical_Report.docx",
   },
   {
     label: "Demo Video",
@@ -137,13 +143,18 @@ export default function IssuePilotApp() {
             <a
               key={link.label}
               href={link.href}
-              target="_blank"
-              rel="noreferrer"
+              {...(link.downloadName
+                ? { download: link.downloadName }
+                : { target: "_blank", rel: "noreferrer" })}
               className="inline-flex items-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900/75 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:border-sky-500/50 hover:bg-slate-800/90 hover:text-white"
             >
               <link.icon className="h-3.5 w-3.5 text-sky-400" />
               {link.label}
-              <ExternalLink className="h-3 w-3 opacity-60" />
+              {link.downloadName ? (
+                <Download className="h-3 w-3 opacity-75" />
+              ) : (
+                <ExternalLink className="h-3 w-3 opacity-60" />
+              )}
             </a>
           ))}
         </div>
