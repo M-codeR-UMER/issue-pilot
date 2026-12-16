@@ -1,0 +1,21 @@
+{
+  "synced_at": "2026-12-15T21:25:06.925484+00:00",
+  "models_available": true,
+  "results_available": true,
+  "files": [
+    "rnn_model.onnx",
+    "lstm_model.onnx",
+    "vocab.json",
+    "metrics_comparison.json",
+    "training_history.json",
+    "example_predictions.json",
+    "plots/confusion_matrices.png",
+    "plots/f1_curves.png",
+    "plots/length_performance.png",
+    "plots/loss_curves.png"
+  ],
+  "dataset_stats": true,
+  "sample_issues": 21,
+  "trained_at": "2026-12-15T21:06:49.004397+00:00",
+  "device": "Tesla T4"
+}

@@ -1,0 +1,323 @@
+{
+  "generated_at": "2026-12-15T20:48:58.688378+00:00",
+  "seed": 42,
+  "split_fractions": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "classes": [
+    "Bug Report",
+    "Feature Request",
+    "Enhancement",
+    "Documentation",
+    "Question / Support",
+    "Performance",
+    "Testing"
+  ],
+  "label2id": {
+    "Bug Report": 0,
+    "Feature Request": 1,
+    "Enhancement": 2,
+    "Documentation": 3,
+    "Question / Support": 4,
+    "Performance": 5,
+    "Testing": 6
+  },
+  "n_total": 4186,
+  "n_per_split": {
+    "train": 2928,
+    "val": 629,
+    "test": 629
+  },
+  "class_distribution": {
+    "train": {
+      "Bug Report": 628,
+      "Feature Request": 461,
+      "Enhancement": 269,
+      "Documentation": 347,
+      "Question / Support": 590,
+      "Performance": 319,
+      "Testing": 314
+    },
+    "val": {
+      "Bug Report": 135,
+      "Feature Request": 99,
+      "Enhancement": 57,
+      "Documentation": 75,
+      "Question / Support": 126,
+      "Performance": 69,
+      "Testing": 68
+    },
+    "test": {
+      "Bug Report": 135,
+      "Feature Request": 99,
+      "Enhancement": 57,
+      "Documentation": 75,
+      "Question / Support": 126,
+      "Performance": 69,
+      "Testing": 68
+    }
+  },
+  "class_distribution_total": {
+    "Bug Report": 898,
+    "Feature Request": 659,
+    "Enhancement": 383,
+    "Documentation": 497,
+    "Question / Support": 842,
+    "Performance": 457,
+    "Testing": 450
+  },
+  "token_length": {
+    "overall": {
+      "mean": 175.38,
+      "median": 124.0,
+      "p95": 472.25,
+      "min": 5,
+      "max": 3241
+    },
+    "per_class": {
+      "Bug Report": {
+        "mean": 211.58,
+        "median": 154.0,
+        "p95": 535.15,
+        "min": 10,
+        "max": 2299
+      },
+      "Feature Request": {
+        "mean": 181.56,
+        "median": 134.0,
+        "p95": 473.7,
+        "min": 6,
+        "max": 1634
+      },
+      "Enhancement": {
+        "mean": 159.53,
+        "median": 113.0,
+        "p95": 425.9,
+        "min": 5,
+        "max": 1391
+      },
+      "Documentation": {
+        "mean": 129.81,
+        "median": 96.0,
+        "p95": 330.6,
+        "min": 11,
+        "max": 1066
+      },
+      "Question / Support": {
+        "mean": 166.26,
+        "median": 120.5,
+        "p95": 374.95,
+        "min": 6,
+        "max": 3241
+      },
+      "Performance": {
+        "mean": 223.11,
+        "median": 159.0,
+        "p95": 654.2,
+        "min": 8,
+        "max": 1381
+      },
+      "Testing": {
+        "mean": 126.51,
+        "median": 75.0,
+        "p95": 359.65,
+        "min": 6,
+        "max": 1060
+      }
+    },
+    "pct_longer_than_256": 19.23
+  },
+  "per_repo": {
+    "fastapi/fastapi": {
+      "n": 318,
+      "classes": {
+        "Question / Support": 150,
+        "Bug Report": 75,
+        "Feature Request": 75,
+        "Documentation": 18
+      }
+    },
+    "fastapi/sqlmodel": {
+      "n": 162,
+      "classes": {
+        "Question / Support": 120,
+        "Feature Request": 32,
+        "Bug Report": 8,
+        "Documentation": 2
+      }
+    },
+    "matplotlib/matplotlib": {
+      "n": 524,
+      "classes": {
+        "Documentation": 156,
+        "Feature Request": 155,
+        "Question / Support": 138,
+        "Performance": 75
+      }
+    },
+    "microsoft/vscode": {
+      "n": 471,
+      "classes": {
+        "Performance": 152,
+        "Testing": 134,
+        "Feature Request": 60,
+        "Bug Report": 58,
+        "Question / Support": 53,
+        "Documentation": 13,
+        "Enhancement": 1
+      }
+    },
+    "numpy/numpy": {
+      "n": 464,
+      "classes": {
+        "Bug Report": 142,
+        "Documentation": 72,
+        "Testing": 67,
+        "Enhancement": 65,
+        "Question / Support": 63,
+        "Feature Request": 44,
+        "Performance": 11
+      }
+    },
+    "pandas-dev/pandas": {
+      "n": 583,
+      "classes": {
+        "Bug Report": 147,
+        "Testing": 137,
+        "Performance": 104,
+        "Enhancement": 94,
+        "Documentation": 52,
+        "Question / Support": 49
+      }
+    },
+    "pydantic/pydantic": {
+      "n": 311,
+      "classes": {
+        "Bug Report": 120,
+        "Feature Request": 61,
+        "Documentation": 60,
+        "Question / Support": 60,
+        "Enhancement": 8,
+        "Testing": 2
+      }
+    },
+    "pytest-dev/pytest": {
+      "n": 579,
+      "classes": {
+        "Bug Report": 130,
+        "Enhancement": 119,
+        "Feature Request": 76,
+        "Documentation": 72,
+        "Question / Support": 62,
+        "Testing": 60,
+        "Performance": 60
+      }
+    },
+    "python-poetry/poetry": {
+      "n": 352,
+      "classes": {
+        "Bug Report": 106,
+        "Feature Request": 104,
+        "Question / Support": 99,
+        "Enhancement": 43
+      }
+    },
+    "scikit-learn/scikit-learn": {
+      "n": 422,
+      "classes": {
+        "Bug Report": 112,
+        "Performance": 55,
+        "Enhancement": 53,
+        "Documentation": 52,
+        "Feature Request": 52,
+        "Testing": 50,
+        "Question / Support": 48
+      }
+    }
+  },
+  "filtering_counts": {
+    "raw_issues": 4210,
+    "after_dropping_invalid_spam": 4207,
+    "after_label_mapping": 4207,
+    "multi_category_issues_resolved_by_priority": 411,
+    "after_issue_id_dedup": 4207,
+    "after_short_or_empty_removal": 4206,
+    "after_text_dedup": 4186,
+    "after_rare_class_handling": 4186
+  },
+  "warnings": [],
+  "options": {
+    "min_samples_per_class": 50,
+    "rare_strategy": "fold",
+    "max_per_class": 0,
+    "min_tokens": 5,
+    "keep_title_prefixes": false,
+    "drop_ambiguous": false,
+    "seed": 42,
+    "val_frac": 0.15,
+    "test_frac": 0.15
+  },
+  "preprocessing": {
+    "unicode_normalization": "NFKC",
+    "max_raw_chars": 15000,
+    "steps": [
+      "NFKC normalize, remove control/zero width/replacement characters",
+      "remove HTML comments (hidden issue template instructions)",
+      "replace fenced code blocks (``` or ~~~) with <CODE>",
+      "remove markdown checkbox lines (template boilerplate such as '[x] I searched...')",
+      "replace URLs (http, https, www) with <URL>",
+      "unwrap inline code (keep content, drop backticks)",
+      "strip HTML tags except the <CODE>/<URL> placeholders",
+      "strip label leaking title prefixes (BUG:, DOC:, [Feature] ...)",
+      "collapse whitespace"
+    ],
+    "tokenizer": {
+      "lowercase": true,
+      "token_pattern": "<code>|<url>|[a-z0-9]+(?:'[a-z]+)?|[?!]"
+    }
+  },
+  "top_raw_labels": {
+    "question": 361,
+    "Bug": 272,
+    "Documentation": 216,
+    "bug": 214,
+    "Performance": 190,
+    "question-migrate": 161,
+    "New feature": 161,
+    "Community support": 150,
+    "00 - Bug": 130,
+    "status/triage": 130,
+    "Regression": 124,
+    "Enhancement": 117,
+    "feature": 115,
+    "insiders-released": 112,
+    "reviewed": 106,
+    "kind/bug": 106,
+    "kind/feature": 104,
+    "kind/question": 100,
+    "type: bug": 98,
+    "Needs Triage": 94,
+    "type: proposal": 86,
+    "type: regression": 84,
+    "type: enhancement": 83,
+    "04 - Documentation": 80,
+    "01 - Enhancement": 79,
+    "answered": 77,
+    "type: docs": 72,
+    "Testing": 70,
+    "type: refactoring": 69,
+    "05 - Testing": 68,
+    "33 - Question": 68,
+    "type: question": 68,
+    "06 - Regression": 67,
+    "CI": 67,
+    "feature request": 66,
+    "good first issue": 65,
+    "bug V2": 65,
+    "topic: fixtures": 61,
+    "Docs": 60,
+    "Refactor": 60
+  }
+}

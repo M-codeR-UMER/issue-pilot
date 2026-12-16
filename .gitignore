@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.mypy_cache/
+
+# Kaggle hand off (raw download; synced copies live in models/, results/, web/public/artifacts/)
+kaggle_outputs/
+kaggle_outputs.zip
+kaggle_outputs_local/
+.kaggle_staging/
+
+# Raw API dumps are large; processed splits are committed for reproducibility
+data/raw/*.json
+data/raw/*.csv
+!data/raw/.gitkeep
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

@@ -1,0 +1,1027 @@
+{
+  "classes": [
+    "Bug Report",
+    "Feature Request",
+    "Enhancement",
+    "Documentation",
+    "Question / Support",
+    "Performance",
+    "Testing"
+  ],
+  "group_counts": {
+    "both_correct": 167,
+    "lstm_correct_rnn_wrong": 163,
+    "rnn_correct_lstm_wrong": 56,
+    "both_wrong": 243
+  },
+  "examples": [
+    {
+      "group": "both_correct",
+      "id": "numpy/numpy#19325",
+      "url": "https://github.com/numpy/numpy/issues/19325",
+      "repo": "numpy/numpy",
+      "title": "dtype-related segfault when taking a view in NumPy 1.21",
+      "body": "I am seeing a segfault in the zarr-python test suite when using NumPy 1.21. It appears to be related to taking a view of an array with void type: ### Reproducing code example: Here is a small reproducer independent of Zarr: <CODE> In 1.20.3 the output of the code above is: <CODE> ### Error message: <CODE> ### NumPy/Python version information: 1.21.0 3.7.10 | packaged by conda-forge | (default, Feb 19 2021, 16:07:37) [GCC 9.3.0]",
+      "text_preview": "dtype-related segfault when taking a view in NumPy 1.21 I am seeing a segfault in the zarr-python test suite when using NumPy 1.21. It appears to be related to taking a view of an array with void type: ### Reproducing code example: Here is a small reproducer independent of Zarr: <CODE> In 1.20.3 the output of the code above is: <CODE> ### Error message: <CODE> ### NumPy/Python version information: 1.21.0 3.7.10 | packaged by conda-forge | (default, Feb 19 2021, 16:07:37) [GCC 9.3.0]",
+      "true_label": "Bug Report",
+      "raw_labels": "06 - Regression",
+      "n_tokens": 94,
+      "length_bucket": "Medium (65 to 128)",
+      "rnn": {
+        "pred": "Bug Report",
+        "confidence": 0.8688,
+        "correct": true,
+        "probs": {
+          "Bug Report": 0.8688,
+          "Feature Request": 0.0124,
+          "Enhancement": 0.0012,
+          "Documentation": 0.0023,
+          "Question / Support": 0.1091,
+          "Performance": 0.0016,
+          "Testing": 0.0046
+        }
+      },
+      "lstm": {
+        "pred": "Bug Report",
+        "confidence": 0.4438,
+        "correct": true,
+        "probs": {
+          "Bug Report": 0.4438,
+          "Feature Request": 0.0033,
+          "Enhancement": 0.0228,
+          "Documentation": 0.009,
+          "Question / Support": 0.0236,
+          "Performance": 0.0885,
+          "Testing": 0.4089
+        }
+      },
+      "analysis": "Both models agree on 'Bug Report' (RNN 87%, LSTM 44%). This is a short issue (94 tokens)."
+    },
+    {
+      "group": "both_correct",
+      "id": "pydantic/pydantic#12863",
+      "url": "https://github.com/pydantic/pydantic/issues/12863",
+      "repo": "pydantic/pydantic",
+      "title": "Releasing GIL during model_validate / model_dump",
+      "body": "### Initial Checks ### Description Hello - thanks for the great project! Has there been any consideration for releasing the GIL during Rust code execution? It seems like many users could benefit from performance speedups in threaded applications if that were implemented. Is it feasible to do this safely in general? If not, perhaps it could be opt-in for a safe subset of models? To be clear I am not referring to nogil operation - though the features may be related. I have profiled my application and do currently spend a fair bit of time on validation / serialization. If contributions are welcome along this line that would also be great to know. Thank you! ### Affected Components",
+      "text_preview": "Releasing GIL during model_validate / model_dump ### Initial Checks ### Description Hello - thanks for the great project! Has there been any consideration for releasing the GIL during Rust code execution? It seems like many users could benefit from performance speedups in threaded applications if that were implemented. Is it feasible to do this safely in general? If not, perhaps it could be opt-in for a safe subset of models? To be clear I am not referring to nogil operation - though the features may be related. I have profiled my application and do currently spend a fair bit of time on valida",
+      "true_label": "Feature Request",
+      "raw_labels": "feature request",
+      "n_tokens": 125,
+      "length_bucket": "Medium (65 to 128)",
+      "rnn": {
+        "pred": "Feature Request",
+        "confidence": 0.8524,
+        "correct": true,
+        "probs": {
+          "Bug Report": 0.0091,
+          "Feature Request": 0.8524,
+          "Enhancement": 0.0044,
+          "Documentation": 0.0725,
+          "Question / Support": 0.0611,
+          "Performance": 0.0003,
+          "Testing": 0.0001
+        }
+      },
+      "lstm": {
+        "pred": "Feature Request",
+        "confidence": 0.9256,
+        "correct": true,
+        "probs": {
+          "Bug Report": 0.0105,
+          "Feature Request": 0.9256,
+          "Enhancement": 0.0034,
+          "Documentation": 0.0217,
+          "Question / Support": 0.0314,
+          "Performance": 0.0065,
+          "Testing": 0.001
+        }
+      },
+      "analysis": "Both models agree on 'Feature Request' (RNN 85%, LSTM 93%). This is a short issue (125 tokens)."
+    },
+    {
+      "group": "both_correct",
+      "id": "scikit-learn/scikit-learn#26640",
+      "url": "https://github.com/scikit-learn/scikit-learn/issues/26640",
+      "repo": "scikit-learn/scikit-learn",
+      "title": "ArrayAPI: `isdtype` improper comparison to set",
+      "body": "### Describe the bug The newly introduced sklearn.utils._array_api.isdtype is comparing types with respect to defined sets. See here <URL> This is not working as NumPy's dtype object is \"tricky\". ### Steps/Code to Reproduce <CODE> Because <CODE> ### Expected Results The check should be more robust. I suggest using directly array_api_compat.xp.isdtype (or vendoring it). ### Actual Results N/A ### Versions <CODE> cc @thomasjpfan",
+      "text_preview": "ArrayAPI: isdtype improper comparison to set ### Describe the bug The newly introduced sklearn.utils._array_api.isdtype is comparing types with respect to defined sets. See here <URL> This is not working as NumPy's dtype object is \"tricky\". ### Steps/Code to Reproduce <CODE> Because <CODE> ### Expected Results The check should be more robust. I suggest using directly array_api_compat.xp.isdtype (or vendoring it). ### Actual Results N/A ### Versions <CODE> cc @thomasjpfan",
+      "true_label": "Enhancement",
+      "raw_labels": "Enhancement",
+      "n_tokens": 73,
+      "length_bucket": "Medium (65 to 128)",
+      "rnn": {
+        "pred": "Enhancement",
+        "confidence": 0.7637,
+        "correct": true,
+        "probs": {
+          "Bug Report": 0.0078,
+          "Feature Request": 0.0021,
+          "Enhancement": 0.7637,
+          "Documentation": 0.0197,
+          "Question / Support": 0.0412,
+          "Performance": 0.0056,
+          "Testing": 0.1599
+        }
+      },
+      "lstm": {
+        "pred": "Enhancement",
+        "confidence": 0.9536,
+        "correct": true,
+        "probs": {
+          "Bug Report": 0.0206,
+          "Feature Request": 0.0055,
+          "Enhancement": 0.9536,
+          "Documentation": 0.0013,
+          "Question / Support": 0.0019,
+          "Performance": 0.0124,
+          "Testing": 0.0048
+        }
+      },
+      "analysis": "Both models agree on 'Enhancement' (RNN 76%, LSTM 95%). This is a short issue (73 tokens)."
+    },
+    {
+      "group": "both_correct",
+      "id": "scikit-learn/scikit-learn#34222",
+      "url": "https://github.com/scikit-learn/scikit-learn/issues/34222",
+      "repo": "scikit-learn/scikit-learn",
+      "title": "DOC: inconsistent monotonic_cst docstring across forest estimators",
+      "body": "### Describe the issue linked to the documentation ### Describe the issue In sklearn/ensemble/_forest.py , the monotonic_cst parameter docstring has two inconsistencies across the forest estimators: **1. Missing trailing comma in shape notation** All four classes ( RandomForestClassifier , RandomForestRegressor , ExtraTreesClassifier , ExtraTreesRegressor ) write the shape as: array-like of int of shape (n_features) It should be: array-like of int of shape (n_features,) This is inconsistent with the rest of the scikit-learn codebase which uses the trailing comma to denote a 1D tuple. **2. Inconsistent wording for constraint values** RandomForestClassifier uses: - 1: monotonic increase - -1: monotonic decrease While RandomForestRegressor , ExtraTreesClassifier , and ExtraTreesRegressor use: - 1: monotonically increasing - -1: monotonically decreasing Both should use the same phrasing. The adjective form (\"monotonically increasing/decreasing\") is more grammatically consistent with how constraints are described elsewhere. ### Steps to reproduce Open sklearn/ensemble/_forest.py and search for monotonic_cst . ### Suggested fix - Add trailing comma: (n_features,) in all four classes - Standardize wording to \"monotonically increasing\" / \"monotonically decreasing\" across all four classes ### Suggest a potential alternative/fix _No response_",
+      "text_preview": "inconsistent monotonic_cst docstring across forest estimators ### Describe the issue linked to the documentation ### Describe the issue In sklearn/ensemble/_forest.py , the monotonic_cst parameter docstring has two inconsistencies across the forest estimators: **1. Missing trailing comma in shape notation** All four classes ( RandomForestClassifier , RandomForestRegressor , ExtraTreesClassifier , ExtraTreesRegressor ) write the shape as: array-like of int of shape (n_features) It should be: array-like of int of shape (n_features,) This is inconsistent with the rest of the scikit-learn codebase",
+      "true_label": "Documentation",
+      "raw_labels": "Documentation;good first PR to review",
+      "n_tokens": 182,
+      "length_bucket": "Long (129 to 256)",
+      "rnn": {
+        "pred": "Documentation",
+        "confidence": 0.9936,
+        "correct": true,
+        "probs": {
+          "Bug Report": 0.0007,
+          "Feature Request": 0.0015,
+          "Enhancement": 0.0011,
+          "Documentation": 0.9936,
+          "Question / Support": 0.003,
+          "Performance": 0.0,
+          "Testing": 0.0
+        }
+      },
+      "lstm": {
+        "pred": "Documentation",
+        "confidence": 0.9932,
+        "correct": true,
+        "probs": {
+          "Bug Report": 0.0017,
+          "Feature Request": 0.0032,
+          "Enhancement": 0.0002,
+          "Documentation": 0.9932,
+          "Question / Support": 0.0009,
+          "Performance": 0.0004,
+          "Testing": 0.0003
+        }
+      },
+      "analysis": "Both models agree on 'Documentation' (RNN 99%, LSTM 99%). At 182 tokens this is a long issue."
+    },
+    {
+      "group": "both_correct",
+      "id": "fastapi/fastapi#5752",
+      "url": "https://github.com/fastapi/fastapi/issues/5752",
+      "repo": "fastapi/fastapi",
+      "title": "It is not possible to add multiple examples of requests when using a Depends in the body",
+      "body": "### First Check ### Commit to Help ### Example Code <CODE> ### Description Run the project from the example and open <URL> * In '/single_example' endpoint uses Depends in body, but not possible to add multiple request examples * In '/multi_examples' endpoint uses multiple request examples, but not possible to use Depends in body * In '/multi_examples_with_depend' endpoint uses Depends and multiple request examples, but examples are not displayed Need support Config.schema_extra['examples'] like a Condig.schema_extra['example'] for working 'Depends' with multi examples or some kind of workaround ### Operating System Linux ### Operating System Details _No response_ ### FastAPI Version 0.88.0 ### Python Version 3.8.10 ### Additional Context _No response_",
+      "text_preview": "It is not possible to add multiple examples of requests when using a Depends in the body ### First Check ### Commit to Help ### Example Code <CODE> ### Description Run the project from the example and open <URL> * In '/single_example' endpoint uses Depends in body, but not possible to add multiple request examples * In '/multi_examples' endpoint uses multiple request examples, but not possible to use Depends in body * In '/multi_examples_with_depend' endpoint uses Depends and multiple request examples, but examples are not displayed Need support Config.schema_extra['examples'] like a Condig.sc",
+      "true_label": "Question / Support",
+      "raw_labels": "question;question-migrate",
+      "n_tokens": 129,
+      "length_bucket": "Long (129 to 256)",
+      "rnn": {
+        "pred": "Question / Support",
+        "confidence": 0.9627,
+        "correct": true,
+        "probs": {
+          "Bug Report": 0.0101,
+          "Feature Request": 0.0248,
+          "Enhancement": 0.0009,
+          "Documentation": 0.0012,
+          "Question / Support": 0.9627,
+          "Performance": 0.0003,
+          "Testing": 0.0001
+        }
+      },
+      "lstm": {
+        "pred": "Question / Support",
+        "confidence": 0.5337,
+        "correct": true,
+        "probs": {
+          "Bug Report": 0.0057,
+          "Feature Request": 0.4535,
+          "Enhancement": 0.0005,
+          "Documentation": 0.0061,
+          "Question / Support": 0.5337,
+          "Performance": 0.0004,
+          "Testing": 0.0002
+        }
+      },
+      "analysis": "Both models agree on 'Question / Support' (RNN 96%, LSTM 53%). At 129 tokens this is a long issue."
+    },
+    {
+      "group": "both_correct",
+      "id": "microsoft/vscode#72942",
+      "url": "https://github.com/microsoft/vscode/issues/72942",
+      "repo": "microsoft/vscode",
+      "title": "Slow startup",
+      "body": "Issue Type: Performance Issue Startup or reload takes a lot Below the startup perfomance report ## System Info * Code - Insiders: 1.34.0-insider (c1abf7978d59415dcfcf8cfcb15e0ee30c5e45a5) * OS: win32(10.0.17134) * CPUs: Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz(12 x 3192) * Memory(System): 31.80 GB(20.57GB free) * Memory(Process): 322.01 MB working set(322.35MB peak, 263.73MB private, 69.93MB shared) * VM(likelyhood): 0% * Initial Startup: true * Has 0 other windows * Screen Reader Active: false * Empty Workspace: false ## Performance Marks | What | Duration | Process | Info | | ------------------------------------------------------- | -------- | ---------------- | ------------------------------------------ | | start => app.isReady | 30 | [main] | initial startup: true | | nls:start => nls:end | 0 | [main] | initial startup: true | | require(main.bundle.js) | 50 | [main] | initial startup: true | | app.isReady => window.loadUrl() | 98 | [main] | initial startup: true | | window.loadUrl() => begin to require(workbench.main.js) | 20242 | [main->renderer] | NewWindow | | require(workbench.main.js) | 259 | [renderer] | cached data: YES | | require & init workspace storage | 14 | [renderer] | - | | init workspace service | 17 | [renderer] | - | | register extensions & spawn extension host | 162 | [renderer] | - | | restore viewlet | 107 | [renderer] | workbench.view.explorer | | restore panel | 88 | [renderer] | workbench.panel.terminal | | restore editors | 1402 | [renderer] | 1: workbench.editors.files.fileEditorInput | | overall workbench load | 1504 | [renderer] | - | | workbench ready | 22162 | [main->renderer] | - | | extensions registered | 22245 | [renderer] | - | ## Extension Activation Stats | Extension | Eager | Load Code | Call Activate | Finish Activate | Event | | ----------------------------------- | ----- | --------- | ------------- | --------------- | -------------------------- | | vscode.debug-auto-launch | true | 2 | 0 | 5 | * | | vscode.emmet | true | 2",
+      "text_preview": "Slow startup Issue Type: Performance Issue Startup or reload takes a lot Below the startup perfomance report ## System Info * Code - Insiders: 1.34.0-insider (c1abf7978d59415dcfcf8cfcb15e0ee30c5e45a5) * OS: win32(10.0.17134) * CPUs: Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz(12 x 3192) * Memory(System): 31.80 GB(20.57GB free) * Memory(Process): 322.01 MB working set(322.35MB peak, 263.73MB private, 69.93MB shared) * VM(likelyhood): 0% * Initial Startup: true * Has 0 other windows * Screen Reader Active: false * Empty Workspace: false ## Performance Marks | What | Duration | Process | Info | | ---",
+      "true_label": "Performance",
+      "raw_labels": "*duplicate;perf-profile;perf-startup",
+      "n_tokens": 458,
+      "length_bucket": "Very long (>256, truncated)",
+      "rnn": {
+        "pred": "Performance",
+        "confidence": 0.7165,
+        "correct": true,
+        "probs": {
+          "Bug Report": 0.0124,
+          "Feature Request": 0.0084,
+          "Enhancement": 0.0063,
+          "Documentation": 0.008,
+          "Question / Support": 0.2424,
+          "Performance": 0.7165,
+          "Testing": 0.0059
+        }
+      },
+      "lstm": {
+        "pred": "Performance",
+        "confidence": 0.9692,
+        "correct": true,
+        "probs": {
+          "Bug Report": 0.0029,
+          "Feature Request": 0.0045,
+          "Enhancement": 0.0023,
+          "Documentation": 0.0029,
+          "Question / Support": 0.0133,
+          "Performance": 0.9692,
+          "Testing": 0.0048
+        }
+      },
+      "analysis": "Both models agree on 'Performance' (RNN 72%, LSTM 97%). At 458 tokens this is a long issue."
+    },
+    {
+      "group": "lstm_correct_rnn_wrong",
+      "id": "python-poetry/poetry#10761",
+      "url": "https://github.com/python-poetry/poetry/issues/10761",
+      "repo": "python-poetry/poetry",
+      "title": "Poetry does not derive correct platform specific dependency via pypi",
+      "body": "### Description I am trying to install <URL> with poetry, but it does not identify eccodeslib as a dependency, which it should for non windows Operating System. If I install directly with pip, or provide the wheel to poetry locally it identifies the dependency correctly. From poetry install with dependency eccodes = \"2.45\" <CODE> From poetry install with dependency eccodes = {file=\"eccodes-2.45.0-py3-none-any.whl\"} <CODE> I have installed poetry with mamba via miniforge, but also have this issue with the official poetry installer version, both version 2.3.1 ### Workarounds Using pip directly: pip install eccodes==2.45 or providing the wheel locally ### Poetry Installation Method other ### Operating System Ubuntu 24.04 ### Poetry Version Poetry (version 2.3.1) ### Poetry Configuration <CODE> ### Python Sysconfig sysconfig.log <CODE> ### Example pyproject.toml <CODE> ### Poetry Runtime Logs poetry-runtime.log Loading configuration file /home/johannestl/.config/pypoetry/config.toml Using virtualenv: /home/johannestl/miniforge3/envs/test Checking keyring availability: Checking if keyring is available [keyring:keyring.backend] Loading KWallet [keyring:keyring.backend] Loading SecretService [keyring:keyring.backend] Loading Windows [keyring:keyring.backend] Loading chainer [keyring:keyring.backend] Loading libsecret [keyring:keyring.backend] Loading macOS Using keyring backend 'SecretService Keyring' Available Updating dependencies Resolving dependencies... 1: fact: test is 0.1.0 1: derived: test 1: fact: test depends on eccodes (2.45) 1: selecting test (0.1.0) 1: derived: eccodes (==2.45) Creating new session for pypi.org Source (PyPI): 1 packages found for eccodes 2.45 1: fact: eccodes (2.45.0) depends on numpy (*) 1: fact: eccodes (2.45.0) depends on attrs (*) 1: fact: eccodes (2.45.0) depends on cffi (*) 1: fact: eccodes (2.45.0) depends on findlibs (*) 1: selecting eccodes (2.45.0) 1: derived: findlibs 1: derived: cffi 1: derived: attrs 1: derived: numpy Source (PyPI",
+      "text_preview": "Poetry does not derive correct platform specific dependency via pypi ### Description I am trying to install <URL> with poetry, but it does not identify eccodeslib as a dependency, which it should for non windows Operating System. If I install directly with pip, or provide the wheel to poetry locally it identifies the dependency correctly. From poetry install with dependency eccodes = \"2.45\" <CODE> From poetry install with dependency eccodes = {file=\"eccodes-2.45.0-py3-none-any.whl\"} <CODE> I have installed poetry with mamba via miniforge, but also have this issue with the official poetry insta",
+      "true_label": "Bug Report",
+      "raw_labels": "kind/bug;status/triage",
+      "n_tokens": 2299,
+      "length_bucket": "Very long (>256, truncated)",
+      "rnn": {
+        "pred": "Performance",
+        "confidence": 0.5989,
+        "correct": false,
+        "probs": {
+          "Bug Report": 0.004,
+          "Feature Request": 0.0062,
+          "Enhancement": 0.0275,
+          "Documentation": 0.0013,
+          "Question / Support": 0.3349,
+          "Performance": 0.5989,
+          "Testing": 0.0271
+        }
+      },
+      "lstm": {
+        "pred": "Bug Report",
+        "confidence": 0.8263,
+        "correct": true,
+        "probs": {
+          "Bug Report": 0.8263,
+          "Feature Request": 0.0074,
+          "Enhancement": 0.0027,
+          "Documentation": 0.0149,
+          "Question / Support": 0.1392,
+          "Performance": 0.0034,
+          "Testing": 0.0061
+        }
+      },
+      "analysis": "LSTM recovered 'Bug Report' (83%) while the Basic RNN predicted 'Performance' (60%). At 2299 tokens this is a long issue; the RNN's single tanh state must carry the evidence across many steps, whereas the LSTM's gated cell state can preserve it."
+    },
+    {
+      "group": "lstm_correct_rnn_wrong",
+      "id": "matplotlib/matplotlib#30559",
+      "url": "https://github.com/matplotlib/matplotlib/issues/30559",
+      "repo": "matplotlib/matplotlib",
+      "title": "[ENH]: Backend versioning",
+      "body": "### Problem Beyond our builtin backends there are a few third party ones. It is extremely difficult to evolve the backend API without hard-breaking these third party backends. Issues with the current state: - We've jumed hoops to work around API incompatibility in #29044 - #30547 suggests a one-time API break to make changes like #29044 more tractable in the future - #30554 also introduces new functionality in the backend that should be propagated to all backends ### Proposed solution We define a backend version. It unambiguously describes the expected functionality of an interface. - The current is version 1.0 - API changes result in a new backend version. - Backends must define the version they are written for. All backends that do not explicitly specify a version are considered to be version 1.0. - A Matplotlib version can decide to accept multiple backend versions, e.g. we could at some point accept v1.0, v2.0 and v3.0 and selectively call appropriate functions. - We may later decide to drop support for v1.0 in which case we'd reject to load backends of that version. This should allow to evolve the backend API and third partry backends alongside with grace transition periods so that we maintain maximal compatibility throughout the evolution.",
+      "text_preview": ": Backend versioning ### Problem Beyond our builtin backends there are a few third party ones. It is extremely difficult to evolve the backend API without hard-breaking these third party backends. Issues with the current state: - We've jumed hoops to work around API incompatibility in #29044 - #30547 suggests a one-time API break to make changes like #29044 more tractable in the future - #30554 also introduces new functionality in the backend that should be propagated to all backends ### Proposed solution We define a backend version. It unambiguously describes the expected functionality of an ",
+      "true_label": "Feature Request",
+      "raw_labels": "New feature",
+      "n_tokens": 209,
+      "length_bucket": "Long (129 to 256)",
+      "rnn": {
+        "pred": "Documentation",
+        "confidence": 0.55,
+        "correct": false,
+        "probs": {
+          "Bug Report": 0.0077,
+          "Feature Request": 0.3853,
+          "Enhancement": 0.0057,
+          "Documentation": 0.55,
+          "Question / Support": 0.0111,
+          "Performance": 0.0197,
+          "Testing": 0.0204
+        }
+      },
+      "lstm": {
+        "pred": "Feature Request",
+        "confidence": 0.9735,
+        "correct": true,
+        "probs": {
+          "Bug Report": 0.0062,
+          "Feature Request": 0.9735,
+          "Enhancement": 0.003,
+          "Documentation": 0.0085,
+          "Question / Support": 0.007,
+          "Performance": 0.0013,
+          "Testing": 0.0005
+        }
+      },
+      "analysis": "LSTM recovered 'Feature Request' (97%) while the Basic RNN predicted 'Documentation' (55%). At 209 tokens this is a long issue; the RNN's single tanh state must carry the evidence across many steps, whereas the LSTM's gated cell state can preserve it."
+    },
+    {
+      "group": "lstm_correct_rnn_wrong",
+      "id": "scikit-learn/scikit-learn#27484",
+      "url": "https://github.com/scikit-learn/scikit-learn/issues/27484",
+      "repo": "scikit-learn/scikit-learn",
+      "title": "Allow LogisticRegression with lbfgs solver to control `maxfun` parameter of solver",
+      "body": "### Describe the workflow you want to enable Similarly to what is mentioned on <URL> > Training an MLP regressor (or classifier) using l-bfgs currently cannot run for more than (approx) 15000 iterations. This artificial limit is caused by the call site to l-bfgs passing the MLP argument value \"max_iters\" to the argument for \"maxfun\" (maximum number of function calls), but not for \"maxiter\" (maximum number of iterations), so that no matter how large a number you pass as \"max_iters\" to train for MLP, the iterations are capped by the default value for maxiter (15000). training a LogisticRegression regressor using l-bfgs currently cannot perform more than (approx) 15000 **function evaluations**. This artificial limit is caused by the call site to l-bfgs passing the LogisticRegression argument value max_iters to the argument for maxiter (maximum number of iterations), but not for maxfun (maximum number of function evaluations), so that no matter how large a number you pass as \"max_iters\" to train for LogisticRegression, the function evaluations are capped by the default value for maxiter (15000, defined on <URL> ### Describe your proposed solution When calling the l-bfgs solver, set maxfun to be the same as maxiter , allow the user to control it. As stated on [#9274]( <URL> by @daniel-perry, > Ideally you would want to pass in both a 'max_iter' and 'max_fun' argument to MLP, however 'max_fun' doesn't make sense for anything but l-bfgs, so using 'max_iter' to control both seems a reasonable compromise. The same rational could be used here. ### Describe alternatives you've considered, if relevant _No response_ ### Additional context _No response_",
+      "text_preview": "Allow LogisticRegression with lbfgs solver to control maxfun parameter of solver ### Describe the workflow you want to enable Similarly to what is mentioned on <URL> > Training an MLP regressor (or classifier) using l-bfgs currently cannot run for more than (approx) 15000 iterations. This artificial limit is caused by the call site to l-bfgs passing the MLP argument value \"max_iters\" to the argument for \"maxfun\" (maximum number of function calls), but not for \"maxiter\" (maximum number of iterations), so that no matter how large a number you pass as \"max_iters\" to train for MLP, the iterations ",
+      "true_label": "Enhancement",
+      "raw_labels": "Enhancement;API;Needs Decision",
+      "n_tokens": 283,
+      "length_bucket": "Very long (>256, truncated)",
+      "rnn": {
+        "pred": "Feature Request",
+        "confidence": 0.5866,
+        "correct": false,
+        "probs": {
+          "Bug Report": 0.0535,
+          "Feature Request": 0.5866,
+          "Enhancement": 0.2927,
+          "Documentation": 0.0258,
+          "Question / Support": 0.0118,
+          "Performance": 0.0002,
+          "Testing": 0.0294
+        }
+      },
+      "lstm": {
+        "pred": "Enhancement",
+        "confidence": 0.4551,
+        "correct": true,
+        "probs": {
+          "Bug Report": 0.1607,
+          "Feature Request": 0.121,
+          "Enhancement": 0.4551,
+          "Documentation": 0.0256,
+          "Question / Support": 0.0917,
+          "Performance": 0.048,
+          "Testing": 0.098
+        }
+      },
+      "analysis": "LSTM recovered 'Enhancement' (46%) while the Basic RNN predicted 'Feature Request' (59%). At 283 tokens this is a long issue; the RNN's single tanh state must carry the evidence across many steps, whereas the LSTM's gated cell state can preserve it."
+    },
+    {
+      "group": "lstm_correct_rnn_wrong",
+      "id": "pandas-dev/pandas#73064",
+      "url": "https://github.com/pandas-dev/pandas/issues/73064",
+      "repo": "pandas-dev/pandas",
+      "title": "DOC: See Also links to nonexistent Index.get_non_unique",
+      "body": "### Pandas version checks ### Location of the documentation pandas.Index.get_loc pandas.Index.get_indexer pandas.Index.get_indexer_for pandas.RangeIndex.get_loc ### Documentation problem No such method exists on Index or RangeIndex, so the link is dead. The real method is Index.get_indexer_non_unique. ### Suggested fix for documentation Replace get_non_unique with get_indexer_non_unique in all five docstrings because the new method name is correct and its API documentation links work. I'm also willing to submit the PR.",
+      "text_preview": "See Also links to nonexistent Index.get_non_unique ### Pandas version checks ### Location of the documentation pandas.Index.get_loc pandas.Index.get_indexer pandas.Index.get_indexer_for pandas.RangeIndex.get_loc ### Documentation problem No such method exists on Index or RangeIndex, so the link is dead. The real method is Index.get_indexer_non_unique. ### Suggested fix for documentation Replace get_non_unique with get_indexer_non_unique in all five docstrings because the new method name is correct and its API documentation links work. I'm also willing to submit the PR.",
+      "true_label": "Documentation",
+      "raw_labels": "Docs;Needs Triage",
+      "n_tokens": 94,
+      "length_bucket": "Medium (65 to 128)",
+      "rnn": {
+        "pred": "Enhancement",
+        "confidence": 0.6277,
+        "correct": false,
+        "probs": {
+          "Bug Report": 0.0102,
+          "Feature Request": 0.2448,
+          "Enhancement": 0.6277,
+          "Documentation": 0.0732,
+          "Question / Support": 0.007,
+          "Performance": 0.0172,
+          "Testing": 0.02
+        }
+      },
+      "lstm": {
+        "pred": "Documentation",
+        "confidence": 0.9899,
+        "correct": true,
+        "probs": {
+          "Bug Report": 0.0044,
+          "Feature Request": 0.0031,
+          "Enhancement": 0.0003,
+          "Documentation": 0.9899,
+          "Question / Support": 0.0011,
+          "Performance": 0.0005,
+          "Testing": 0.0006
+        }
+      },
+      "analysis": "LSTM recovered 'Documentation' (99%) while the Basic RNN predicted 'Enhancement' (63%). This is a short issue (94 tokens); the gap here is not explained by length, so it reflects the LSTM's better learned features."
+    },
+    {
+      "group": "lstm_correct_rnn_wrong",
+      "id": "matplotlib/matplotlib#27112",
+      "url": "https://github.com/matplotlib/matplotlib/issues/27112",
+      "repo": "matplotlib/matplotlib",
+      "title": "[Bug]: Wrong Result In Specific Calculation Task",
+      "body": "### Bug summary During the work, I encountered the problem of inconsistency between drawing and data. I confirmed that the data source was correct through debugging and direct output. But by drawing directly on the enumeration values, the library behaves normally.Through testing, it was discovered that matplotlib behaves incorrectly in specific computing tasks.It is not clear whether all wrong use cases have been found, but [1000,999] is the main one that has been found so far.The characteristics discovered so far are that the first element of the list must satisfy the form of 10 raised to the nth power, and the subsequent elements must be 1 less than the first element.The code to reproduce is very simple. ### Code for reproduction <CODE> ### Actual outcome ![res2]( <URL> ### Expected outcome Obviously the first point should be 1000 and the second point should be 999. ### Additional information The environment is as follows: wjt@563745WJT:/mnt/c/Users/WJT$ pip list Package Version ---------------------- ------------- blinker 1.4 brewer2mpl 1.4.1 command-not-found 0.3 contourpy 1.1.1 cryptography 3.4.8 cycler 0.12.1 dbus-python 1.2.18 distro 1.7.0 distro-info 1.1build1 fonttools 4.43.1 ggplot 0.11.5 httplib2 0.20.2 importlib-metadata 4.6.4 jeepney 0.7.1 keyring 23.5.0 kiwisolver 1.4.5 launchpadlib 1.10.16 lazr.restfulclient 0.14.4 lazr.uri 1.0.6 matplotlib 3.8.0 more-itertools 8.10.0 netifaces 0.11.0 numpy 1.26.1 oauthlib 3.2.0 packaging 23.2 pandas 2.1.1 patsy 0.5.3 Pillow 10.1.0 pip 22.0.2 Pygments 2.11.2 PyGObject 3.42.1 PyJWT 2.3.0 pyparsing 2.4.7 python-apt 2.4.0+ubuntu1 python-dateutil 2.8.2 pytz 2023.3.post1 PyYAML 5.4.1 scipy 1.11.3 seaborn 0.13.0 SecretStorage 3.3.1 setuptools 59.6.0 six 1.16.0 ssh-import-id 5.11 statsmodels 0.14.0 systemd-python 234 tzdata 2023.3 ubuntu-advantage-tools 8001 ufw 0.36.1 unattended-upgrades 0.1 wadllib 1.3.6 wheel 0.37.1 zipp 1.0.0 **It is currently known that this problem exists in 3.8.0, 3.7.1, 3.4.4.There is reason to suspe",
+      "text_preview": ": Wrong Result In Specific Calculation Task ### Bug summary During the work, I encountered the problem of inconsistency between drawing and data. I confirmed that the data source was correct through debugging and direct output. But by drawing directly on the enumeration values, the library behaves normally.Through testing, it was discovered that matplotlib behaves incorrectly in specific computing tasks.It is not clear whether all wrong use cases have been found, but [1000,999] is the main one that has been found so far.The characteristics discovered so far are that the first element of the li",
+      "true_label": "Question / Support",
+      "raw_labels": "Community support",
+      "n_tokens": 438,
+      "length_bucket": "Very long (>256, truncated)",
+      "rnn": {
+        "pred": "Bug Report",
+        "confidence": 0.5125,
+        "correct": false,
+        "probs": {
+          "Bug Report": 0.5125,
+          "Feature Request": 0.004,
+          "Enhancement": 0.0008,
+          "Documentation": 0.2783,
+          "Question / Support": 0.159,
+          "Performance": 0.0445,
+          "Testing": 0.0009
+        }
+      },
+      "lstm": {
+        "pred": "Question / Support",
+        "confidence": 0.3702,
+        "correct": true,
+        "probs": {
+          "Bug Report": 0.3118,
+          "Feature Request": 0.0886,
+          "Enhancement": 0.0187,
+          "Documentation": 0.0424,
+          "Question / Support": 0.3702,
+          "Performance": 0.1004,
+          "Testing": 0.0679
+        }
+      },
+      "analysis": "LSTM recovered 'Question / Support' (37%) while the Basic RNN predicted 'Bug Report' (51%). At 438 tokens this is a long issue; the RNN's single tanh state must carry the evidence across many steps, whereas the LSTM's gated cell state can preserve it."
+    },
+    {
+      "group": "lstm_correct_rnn_wrong",
+      "id": "matplotlib/matplotlib#17674",
+      "url": "https://github.com/matplotlib/matplotlib/issues/17674",
+      "repo": "matplotlib/matplotlib",
+      "title": "Excessively large point size can cause long runtime when calling pyplot.savefig with vectorized format",
+      "body": "### Bug report **Bug summary** I've stumbled across something that can arise when point sizes are excessively large, so the only few lines that matter are <CODE> The bug arose when an element of my pointsizes array was unintentionally over 1e35 . This would save a PNG figure, but caused it to take excessively long in saving a PDF that I thought the program had stalled. The point sizes were based on the median value of a set of masses, some of which were very near zero. When I filtered the data more strictly to remove these outliers, the point sizes were much more reasonable and the figure was produced as expected - that is, once the pointsizes array didn't have these excessively large values, the runtime was normal. It may be useful to have a prescription for determining maximum allowed point sizes, or have a RuntimeWarning raised when point sizes are excessively large, if this isn't in the docs already. **Matplotlib version** * Operating system: Mac OS X Catalina * Matplotlib version: 3.2.2 * Matplotlib backend ( print(matplotlib.get_backend()) ): TkAgg * Python version: 3.7.4 * Jupyter version (if applicable): N/A * Other libraries: N/A Matplotlib installed via pip",
+      "text_preview": "Excessively large point size can cause long runtime when calling pyplot.savefig with vectorized format ### Bug report **Bug summary** I've stumbled across something that can arise when point sizes are excessively large, so the only few lines that matter are <CODE> The bug arose when an element of my pointsizes array was unintentionally over 1e35 . This would save a PNG figure, but caused it to take excessively long in saving a PDF that I thought the program had stalled. The point sizes were based on the median value of a set of masses, some of which were very near zero. When I filtered the dat",
+      "true_label": "Performance",
+      "raw_labels": "backend: agg;Performance",
+      "n_tokens": 212,
+      "length_bucket": "Long (129 to 256)",
+      "rnn": {
+        "pred": "Documentation",
+        "confidence": 0.5097,
+        "correct": false,
+        "probs": {
+          "Bug Report": 0.0681,
+          "Feature Request": 0.035,
+          "Enhancement": 0.1022,
+          "Documentation": 0.5097,
+          "Question / Support": 0.1492,
+          "Performance": 0.0656,
+          "Testing": 0.0701
+        }
+      },
+      "lstm": {
+        "pred": "Performance",
+        "confidence": 0.8846,
+        "correct": true,
+        "probs": {
+          "Bug Report": 0.0081,
+          "Feature Request": 0.0164,
+          "Enhancement": 0.0017,
+          "Documentation": 0.0565,
+          "Question / Support": 0.0291,
+          "Performance": 0.8846,
+          "Testing": 0.0037
+        }
+      },
+      "analysis": "LSTM recovered 'Performance' (88%) while the Basic RNN predicted 'Documentation' (51%). At 212 tokens this is a long issue; the RNN's single tanh state must carry the evidence across many steps, whereas the LSTM's gated cell state can preserve it."
+    },
+    {
+      "group": "rnn_correct_lstm_wrong",
+      "id": "numpy/numpy#33545",
+      "url": "https://github.com/numpy/numpy/issues/33545",
+      "repo": "numpy/numpy",
+      "title": "BUG: one-off failure in laguerre polynomial testing under parallel threads",
+      "body": "In <URL> I saw a one-off failure of 3 tests in free-threaded python under pytest-run-parallel. I had never seen this failure before so I'm opening an issue. This was the error in case we lose the CI log until it's fixed. Rerunning the CI made it pass. <CODE>",
+      "text_preview": "one-off failure in laguerre polynomial testing under parallel threads In <URL> I saw a one-off failure of 3 tests in free-threaded python under pytest-run-parallel. I had never seen this failure before so I'm opening an issue. This was the error in case we lose the CI log until it's fixed. Rerunning the CI made it pass. <CODE>",
+      "true_label": "Bug Report",
+      "raw_labels": "00 - Bug;39 - free-threading",
+      "n_tokens": 62,
+      "length_bucket": "Short (<=64 tokens)",
+      "rnn": {
+        "pred": "Bug Report",
+        "confidence": 0.9609,
+        "correct": true,
+        "probs": {
+          "Bug Report": 0.9609,
+          "Feature Request": 0.0005,
+          "Enhancement": 0.0003,
+          "Documentation": 0.0077,
+          "Question / Support": 0.013,
+          "Performance": 0.0155,
+          "Testing": 0.002
+        }
+      },
+      "lstm": {
+        "pred": "Testing",
+        "confidence": 0.8271,
+        "correct": false,
+        "probs": {
+          "Bug Report": 0.1392,
+          "Feature Request": 0.0004,
+          "Enhancement": 0.0058,
+          "Documentation": 0.0021,
+          "Question / Support": 0.0032,
+          "Performance": 0.0222,
+          "Testing": 0.8271
+        }
+      },
+      "analysis": "Basic RNN predicted 'Bug Report' (96%) but the LSTM chose 'Testing' (83%). This is a short issue (62 tokens); short, keyword driven issues can favour the simpler RNN."
+    },
+    {
+      "group": "rnn_correct_lstm_wrong",
+      "id": "pydantic/pydantic#13715",
+      "url": "https://github.com/pydantic/pydantic/issues/13715",
+      "repo": "pydantic/pydantic",
+      "title": "Add support for abi3 builds of pydantic-core",
+      "body": "Taking the discussions from #13173 into a separate issue as that one will probably be closed soon. have there been thoughts about using the abi3 feature of pyo3 ? this would give you python 3.15 (and its successors) for free with no migration period --- > we currently use a bunch of [cfg flags]( <URL> not sure how easy we could migrate off of it? _Originally posted by @Viicos in [#13173]( <URL> > With a bit of effort we could probably support building under abi3. I would quite like to do this for the long tail of tier 2 platforms where it's expensive for us to produce builds for each Python version anyway. _Originally posted by @davidhewitt in [#13173]( <URL>",
+      "text_preview": "Add support for abi3 builds of pydantic-core Taking the discussions from #13173 into a separate issue as that one will probably be closed soon. have there been thoughts about using the abi3 feature of pyo3 ? this would give you python 3.15 (and its successors) for free with no migration period --- > we currently use a bunch of [cfg flags]( <URL> not sure how easy we could migrate off of it? _Originally posted by @Viicos in [#13173]( <URL> > With a bit of effort we could probably support building under abi3. I would quite like to do this for the long tail of tier 2 platforms where it's expensiv",
+      "true_label": "Feature Request",
+      "raw_labels": "feature request",
+      "n_tokens": 127,
+      "length_bucket": "Medium (65 to 128)",
+      "rnn": {
+        "pred": "Feature Request",
+        "confidence": 0.4436,
+        "correct": true,
+        "probs": {
+          "Bug Report": 0.0115,
+          "Feature Request": 0.4436,
+          "Enhancement": 0.0786,
+          "Documentation": 0.3265,
+          "Question / Support": 0.0128,
+          "Performance": 0.0229,
+          "Testing": 0.104
+        }
+      },
+      "lstm": {
+        "pred": "Documentation",
+        "confidence": 0.5186,
+        "correct": false,
+        "probs": {
+          "Bug Report": 0.0124,
+          "Feature Request": 0.0962,
+          "Enhancement": 0.021,
+          "Documentation": 0.5186,
+          "Question / Support": 0.0224,
+          "Performance": 0.3233,
+          "Testing": 0.0062
+        }
+      },
+      "analysis": "Basic RNN predicted 'Feature Request' (44%) but the LSTM chose 'Documentation' (52%). This is a short issue (127 tokens); short, keyword driven issues can favour the simpler RNN."
+    },
+    {
+      "group": "rnn_correct_lstm_wrong",
+      "id": "numpy/numpy#29144",
+      "url": "https://github.com/numpy/numpy/issues/29144",
+      "repo": "numpy/numpy",
+      "title": "ENH: Add reverse argument to ufunc.accumulate, cumsum, nancumsum, cumprod, nancumprod",
+      "body": "### Proposed new feature or change: [Mailing list post]( <URL> Add a reverse argument to accumulating functions that, when true, causes the accumulation to be performed in reverse. Examples: - [ufunc.accumulate]( <URL> - [cumsum]( <URL> - [nancumsum]( <URL> - [cumprod]( <URL> - [nancumprod]( <URL> Currently, this can be done via two [flips]( <URL> before and after the operation. But it might be more efficient to do it directly at the low level.",
+      "text_preview": "Add reverse argument to ufunc.accumulate, cumsum, nancumsum, cumprod, nancumprod ### Proposed new feature or change: [Mailing list post]( <URL> Add a reverse argument to accumulating functions that, when true, causes the accumulation to be performed in reverse. Examples: - [ufunc.accumulate]( <URL> - [cumsum]( <URL> - [nancumsum]( <URL> - [cumprod]( <URL> - [nancumprod]( <URL> Currently, this can be done via two [flips]( <URL> before and after the operation. But it might be more efficient to do it directly at the low level.",
+      "true_label": "Enhancement",
+      "raw_labels": "01 - Enhancement;component: numpy.ufunc",
+      "n_tokens": 77,
+      "length_bucket": "Medium (65 to 128)",
+      "rnn": {
+        "pred": "Enhancement",
+        "confidence": 0.6047,
+        "correct": true,
+        "probs": {
+          "Bug Report": 0.0132,
+          "Feature Request": 0.0587,
+          "Enhancement": 0.6047,
+          "Documentation": 0.1853,
+          "Question / Support": 0.0159,
+          "Performance": 0.1188,
+          "Testing": 0.0034
+        }
+      },
+      "lstm": {
+        "pred": "Documentation",
+        "confidence": 0.9753,
+        "correct": false,
+        "probs": {
+          "Bug Report": 0.0092,
+          "Feature Request": 0.0074,
+          "Enhancement": 0.001,
+          "Documentation": 0.9753,
+          "Question / Support": 0.0029,
+          "Performance": 0.002,
+          "Testing": 0.0023
+        }
+      },
+      "analysis": "Basic RNN predicted 'Enhancement' (60%) but the LSTM chose 'Documentation' (98%). This is a short issue (77 tokens); short, keyword driven issues can favour the simpler RNN."
+    },
+    {
+      "group": "rnn_correct_lstm_wrong",
+      "id": "scikit-learn/scikit-learn#34145",
+      "url": "https://github.com/scikit-learn/scikit-learn/issues/34145",
+      "repo": "scikit-learn/scikit-learn",
+      "title": "sklearn.callbacks._transport.open_listener should document thread-safety requirements",
+      "body": "### Describe the issue linked to the documentation The message_consumer callable argument to sklearn.callbacks._transport.open_listener() can be called from multiple threads within the same process, when using a thread pool instead of a process pool. That means it needs to be thread-safe. In practice all callers are actually thread-safe, so that's not a problem. However, this requirement is not documented. ### Suggest a potential alternative/fix Add a note saying that the message_consumer might be called from multiple different threads and must be prepared to handle this correctly. I'm happy to do this.",
+      "text_preview": "sklearn.callbacks._transport.open_listener should document thread-safety requirements ### Describe the issue linked to the documentation The message_consumer callable argument to sklearn.callbacks._transport.open_listener() can be called from multiple threads within the same process, when using a thread pool instead of a process pool. That means it needs to be thread-safe. In practice all callers are actually thread-safe, so that's not a problem. However, this requirement is not documented. ### Suggest a potential alternative/fix Add a note saying that the message_consumer might be called from",
+      "true_label": "Documentation",
+      "raw_labels": "Documentation;Callbacks",
+      "n_tokens": 108,
+      "length_bucket": "Medium (65 to 128)",
+      "rnn": {
+        "pred": "Documentation",
+        "confidence": 0.6878,
+        "correct": true,
+        "probs": {
+          "Bug Report": 0.2423,
+          "Feature Request": 0.0134,
+          "Enhancement": 0.001,
+          "Documentation": 0.6878,
+          "Question / Support": 0.0496,
+          "Performance": 0.0058,
+          "Testing": 0.0001
+        }
+      },
+      "lstm": {
+        "pred": "Question / Support",
+        "confidence": 0.369,
+        "correct": false,
+        "probs": {
+          "Bug Report": 0.2521,
+          "Feature Request": 0.1273,
+          "Enhancement": 0.0239,
+          "Documentation": 0.2045,
+          "Question / Support": 0.369,
+          "Performance": 0.0104,
+          "Testing": 0.0127
+        }
+      },
+      "analysis": "Basic RNN predicted 'Documentation' (69%) but the LSTM chose 'Question / Support' (37%). This is a short issue (108 tokens); short, keyword driven issues can favour the simpler RNN."
+    },
+    {
+      "group": "rnn_correct_lstm_wrong",
+      "id": "fastapi/fastapi#5626",
+      "url": "https://github.com/fastapi/fastapi/issues/5626",
+      "repo": "fastapi/fastapi",
+      "title": "Why does the doc on Websockets refer to the websockets module from aaugustin?",
+      "body": "### First Check ### Commit to Help ### Example Code <CODE> ### Description Why does the [documentation]( <URL> on Websockets recommend to install the websockets implementation from pypi ( <URL> and one section later use the one that is shipped with FastAPI from fastapi import FastAPI, WebSocket ? ### Operating System Windows ### Operating System Details _No response_ ### FastAPI Version 0.73.0 ### Python Version 3.9 ### Additional Context _No response_",
+      "text_preview": "Why does the doc on Websockets refer to the websockets module from aaugustin? ### First Check ### Commit to Help ### Example Code <CODE> ### Description Why does the [documentation]( <URL> on Websockets recommend to install the websockets implementation from pypi ( <URL> and one section later use the one that is shipped with FastAPI from fastapi import FastAPI, WebSocket ? ### Operating System Windows ### Operating System Details _No response_ ### FastAPI Version 0.73.0 ### Python Version 3.9 ### Additional Context _No response_",
+      "true_label": "Question / Support",
+      "raw_labels": "question;answered;question-migrate",
+      "n_tokens": 78,
+      "length_bucket": "Medium (65 to 128)",
+      "rnn": {
+        "pred": "Question / Support",
+        "confidence": 0.9683,
+        "correct": true,
+        "probs": {
+          "Bug Report": 0.0033,
+          "Feature Request": 0.0254,
+          "Enhancement": 0.0006,
+          "Documentation": 0.0006,
+          "Question / Support": 0.9683,
+          "Performance": 0.0015,
+          "Testing": 0.0002
+        }
+      },
+      "lstm": {
+        "pred": "Bug Report",
+        "confidence": 0.7062,
+        "correct": false,
+        "probs": {
+          "Bug Report": 0.7062,
+          "Feature Request": 0.0093,
+          "Enhancement": 0.0002,
+          "Documentation": 0.1146,
+          "Question / Support": 0.1681,
+          "Performance": 0.0003,
+          "Testing": 0.0013
+        }
+      },
+      "analysis": "Basic RNN predicted 'Question / Support' (97%) but the LSTM chose 'Bug Report' (71%). This is a short issue (78 tokens); short, keyword driven issues can favour the simpler RNN."
+    },
+    {
+      "group": "rnn_correct_lstm_wrong",
+      "id": "scikit-learn/scikit-learn#25822",
+      "url": "https://github.com/scikit-learn/scikit-learn/issues/25822",
+      "repo": "scikit-learn/scikit-learn",
+      "title": "PERF: models with multithreading being slower than the same model with a single thread",
+      "body": "While working on skops 's persistence, I realized sometimes it's faster for me to set OMP_NUM_THREADS=1 . I tried to isolate the issue. The differences here aren't large, and couldn't reproduce a massive difference, but in terms of proportions, the diffs are sometimes significant. Here's the code to run the relevant tests, w/o any skops dependency: <CODE> The two compared runs are: <CODE> and <CODE> And merging the outputs of the files, calculating the time diff and sorting them, on my system I get: __EDIT__: report and sort based on multi / single times. <CODE>",
+      "text_preview": "models with multithreading being slower than the same model with a single thread While working on skops 's persistence, I realized sometimes it's faster for me to set OMP_NUM_THREADS=1 . I tried to isolate the issue. The differences here aren't large, and couldn't reproduce a massive difference, but in terms of proportions, the diffs are sometimes significant. Here's the code to run the relevant tests, w/o any skops dependency: <CODE> The two compared runs are: <CODE> and <CODE> And merging the outputs of the files, calculating the time diff and sorting them, on my system I get: __EDIT__: repo",
+      "true_label": "Performance",
+      "raw_labels": "Performance",
+      "n_tokens": 110,
+      "length_bucket": "Medium (65 to 128)",
+      "rnn": {
+        "pred": "Performance",
+        "confidence": 0.914,
+        "correct": true,
+        "probs": {
+          "Bug Report": 0.0275,
+          "Feature Request": 0.0002,
+          "Enhancement": 0.0011,
+          "Documentation": 0.01,
+          "Question / Support": 0.0253,
+          "Performance": 0.914,
+          "Testing": 0.0219
+        }
+      },
+      "lstm": {
+        "pred": "Question / Support",
+        "confidence": 0.9083,
+        "correct": false,
+        "probs": {
+          "Bug Report": 0.0092,
+          "Feature Request": 0.05,
+          "Enhancement": 0.0006,
+          "Documentation": 0.0227,
+          "Question / Support": 0.9083,
+          "Performance": 0.0089,
+          "Testing": 0.0003
+        }
+      },
+      "analysis": "Basic RNN predicted 'Performance' (91%) but the LSTM chose 'Question / Support' (91%). This is a short issue (110 tokens); short, keyword driven issues can favour the simpler RNN."
+    },
+    {
+      "group": "both_wrong",
+      "id": "pytest-dev/pytest#9393",
+      "url": "https://github.com/pytest-dev/pytest/issues/9393",
+      "repo": "pytest-dev/pytest",
+      "title": "pytest log init timing changed; now code-under-test with logging.basicConfig fails",
+      "body": "### Discussed in <URL> Originally posted by **dmick** November 19, 2021 Discovered kinda by accident [1]: pytest logging code now initializes handlers on the root logger before the application-under-test code has a chance to configure logging, which causes the usual \"easy\" logging initialization by the code-under-test with logging.basicConfig() to be ignored (basicConfig exits if there are any handlers already installed on root logger). This changed somewhere between pytest 3.7.1 and 6.2.5. One can imagine application code that relies on the logging configuration to continue working even during test (logging to a private file, or a log server, etc.), so this seems like a possibly-wider-breaking change than our particular situation [1]. What do you think? Should pytest try to delay logging initialization until it's imported the modules under test, so that their possible (perhaps likely) calls to logging.basicConfig are not neutered? [1] Normally this wouldn't be that big a deal, as there *is* a root logger configured, so log messages are captured by pytest and there are a million ways to see them (although \"seeing them\" may not be the only intent of the application's logging configuration choices). The unexpected side effect that brought this to my notice is that logging.LogRecord doesn't contain an asctime field as a result, because, despite being documented as one of the attributes of LogRecord, it's only populated if one of the Formatters contains a string with a reference to 'asctime' (and the LogRecord passes through format()). (I suspect this is both because it's expensive to generate if not needed and a consequence of the logging module's Formatter containing info about how to format date/time, but it's surprised others before about logging.LogRecord.asctime.) It turned out we had a test that referred to that field from caplog.records, and that test started failing with \"attribute not found\" when we updated pytest.",
+      "text_preview": "pytest log init timing changed; now code-under-test with logging.basicConfig fails ### Discussed in <URL> Originally posted by **dmick** November 19, 2021 Discovered kinda by accident [1]: pytest logging code now initializes handlers on the root logger before the application-under-test code has a chance to configure logging, which causes the usual \"easy\" logging initialization by the code-under-test with logging.basicConfig() to be ignored (basicConfig exits if there are any handlers already installed on root logger). This changed somewhere between pytest 3.7.1 and 6.2.5. One can imagine appli",
+      "true_label": "Bug Report",
+      "raw_labels": "status: help wanted;type: regression;plugin: logging",
+      "n_tokens": 334,
+      "length_bucket": "Very long (>256, truncated)",
+      "rnn": {
+        "pred": "Performance",
+        "confidence": 0.483,
+        "correct": false,
+        "probs": {
+          "Bug Report": 0.0005,
+          "Feature Request": 0.2111,
+          "Enhancement": 0.1963,
+          "Documentation": 0.0335,
+          "Question / Support": 0.002,
+          "Performance": 0.483,
+          "Testing": 0.0735
+        }
+      },
+      "lstm": {
+        "pred": "Feature Request",
+        "confidence": 0.9302,
+        "correct": false,
+        "probs": {
+          "Bug Report": 0.0156,
+          "Feature Request": 0.9302,
+          "Enhancement": 0.0184,
+          "Documentation": 0.008,
+          "Question / Support": 0.0241,
+          "Performance": 0.0019,
+          "Testing": 0.0018
+        }
+      },
+      "analysis": "Both models missed 'Bug Report': RNN said 'Performance' (48%), LSTM said 'Feature Request' (93%). Raw GitHub labels were [status: help wanted;type: regression;plugin: logging], so the category boundary may be ambiguous or the text lacks distinctive cues."
+    },
+    {
+      "group": "both_wrong",
+      "id": "scikit-learn/scikit-learn#34232",
+      "url": "https://github.com/scikit-learn/scikit-learn/issues/34232",
+      "repo": "scikit-learn/scikit-learn",
+      "title": "Deprecate stats and number of calls tracking in KDTree/BallTree (or see if there's a way to speed-up, if useful)",
+      "body": "### Describe the workflow you want to enable <URL> sped up multi-threaded operations by using a thread-local, but slowed down single-threaded operations. This suggests the amount of new work involved is meaningful, and slowing down multi-threaded operations as well. It was still worth it (the CPU time was counterbalanced by removing _lots_ of time spent doing cross-CPU-core memory locking), but still suggests a bunch of computational work is involved that would be nice to speed up. ### Describe your proposed solution It's not clear if anyone actually uses these stats ( BallTree.get_tree_stats() , BallTree.get_n_calls() ), so deprecating it seems like one option; they can then be deleted wholesale when the time comes. Another option is seeing if there's some way to make it faster, e.g. maybe there's a loop that predicatably increments a counter by 1 n times and could be replaced with incrementing by n just once. If there is, may well be worth doing immediately whether or not deprecation happens. ### Describe alternatives you've considered, if relevant _No response_ ### Additional context Main question I have to maintainers here is if deprecation is possible. When I get to this I will inspect code to see if there is a potential for speedup right now; there might not be, with deprecation the only option.",
+      "text_preview": "Deprecate stats and number of calls tracking in KDTree/BallTree (or see if there's a way to speed-up, if useful) ### Describe the workflow you want to enable <URL> sped up multi-threaded operations by using a thread-local, but slowed down single-threaded operations. This suggests the amount of new work involved is meaningful, and slowing down multi-threaded operations as well. It was still worth it (the CPU time was counterbalanced by removing _lots_ of time spent doing cross-CPU-core memory locking), but still suggests a bunch of computational work is involved that would be nice to speed up. ",
+      "true_label": "Feature Request",
+      "raw_labels": "New Feature",
+      "n_tokens": 242,
+      "length_bucket": "Long (129 to 256)",
+      "rnn": {
+        "pred": "Bug Report",
+        "confidence": 0.9528,
+        "correct": false,
+        "probs": {
+          "Bug Report": 0.9528,
+          "Feature Request": 0.0007,
+          "Enhancement": 0.0018,
+          "Documentation": 0.018,
+          "Question / Support": 0.0098,
+          "Performance": 0.0159,
+          "Testing": 0.001
+        }
+      },
+      "lstm": {
+        "pred": "Documentation",
+        "confidence": 0.651,
+        "correct": false,
+        "probs": {
+          "Bug Report": 0.0533,
+          "Feature Request": 0.1806,
+          "Enhancement": 0.0306,
+          "Documentation": 0.651,
+          "Question / Support": 0.0127,
+          "Performance": 0.0515,
+          "Testing": 0.0202
+        }
+      },
+      "analysis": "Both models missed 'Feature Request': RNN said 'Bug Report' (95%), LSTM said 'Documentation' (65%). Raw GitHub labels were [New Feature], so the category boundary may be ambiguous or the text lacks distinctive cues."
+    },
+    {
+      "group": "both_wrong",
+      "id": "python-poetry/poetry#3085",
+      "url": "https://github.com/python-poetry/poetry/issues/3085",
+      "repo": "python-poetry/poetry",
+      "title": "Changing `develop` option is not reflected",
+      "body": "- **OS version and name**: Mac OS X 10.14.6 - **Poetry version**: 1.1.1 - **Link of a [Gist]( <URL> with the contents of your pyproject.toml file**: <URL> (not gist) ## Issue TLDR; changing develop of a dependency field and poetry update don't have any effect. I have a project consists of two poetry project: <CODE> foo depends on bar as follows: <CODE> (Full example here: <URL> Since the editable mode is false by default from poetry v1.1, bar is copied into another directory. It's ok. But, after changing the dependency of bar to editable ( develop = true ) as follows and running poetry update don't change anything, as I expected that bar is changed to editable dependency. <CODE>",
+      "text_preview": "Changing develop option is not reflected - **OS version and name**: Mac OS X 10.14.6 - **Poetry version**: 1.1.1 - **Link of a [Gist]( <URL> with the contents of your pyproject.toml file**: <URL> (not gist) ## Issue TLDR; changing develop of a dependency field and poetry update don't have any effect. I have a project consists of two poetry project: <CODE> foo depends on bar as follows: <CODE> (Full example here: <URL> Since the editable mode is false by default from poetry v1.1, bar is copied into another directory. It's ok. But, after changing the dependency of bar to editable ( develop = tru",
+      "true_label": "Enhancement",
+      "raw_labels": "area/solver;kind/enhancement",
+      "n_tokens": 124,
+      "length_bucket": "Medium (65 to 128)",
+      "rnn": {
+        "pred": "Bug Report",
+        "confidence": 0.7082,
+        "correct": false,
+        "probs": {
+          "Bug Report": 0.7082,
+          "Feature Request": 0.0012,
+          "Enhancement": 0.0041,
+          "Documentation": 0.0115,
+          "Question / Support": 0.2348,
+          "Performance": 0.0084,
+          "Testing": 0.0318
+        }
+      },
+      "lstm": {
+        "pred": "Bug Report",
+        "confidence": 0.9265,
+        "correct": false,
+        "probs": {
+          "Bug Report": 0.9265,
+          "Feature Request": 0.0042,
+          "Enhancement": 0.0007,
+          "Documentation": 0.005,
+          "Question / Support": 0.0626,
+          "Performance": 0.0002,
+          "Testing": 0.0009
+        }
+      },
+      "analysis": "Both models missed 'Enhancement': RNN said 'Bug Report' (71%), LSTM said 'Bug Report' (93%). Raw GitHub labels were [area/solver;kind/enhancement], so the category boundary may be ambiguous or the text lacks distinctive cues."
+    },
+    {
+      "group": "both_wrong",
+      "id": "pytest-dev/pytest#13388",
+      "url": "https://github.com/pytest-dev/pytest/issues/13388",
+      "repo": "pytest-dev/pytest",
+      "title": "doc: Difference between PYTEST_PLUGINS and -p unclear",
+      "body": "#### What's the problem this feature will solve? The documentation for -p and PYTEST_PLUGINS differs and appears incomplete. In particular (in all the below, PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 ): - Their relation is unclear -- do they conflict? My experiments (see below) suggest they do -- mixing both of them appears to only load the plugins specified with -p . - Their differences are unclear -- the same experiments suggest that for testing pytest plugins, only PYTEST_PLUGINS is suitable, whereas for general use -p can be used to specify plugins, even if PYTHONPATH is weird. - Their descriptions are inconsistent (and subtly different?): - PYTEST_PLUGINS : (in pytest --help ) \"plugins to load during startup\" - PYTEST_PLUGINS : (in reference) \"list of modules that should be loaded as plugins\" - -p \"Early-load given plugin module name or entry point\" #### Describe the solution you'd like The documentation at these points should be clarified. Also, technically-specific terms such as \"early loading\" should be documented somewhere in the reference documents and linked to when used (I discount [this entry in the how-to guides]( <URL> -- it explains *how* to early-load a plugin, not what it does or how this differs from other ways of specifying plugins) #### Additional context My core motivation for going against pytest 's grain and taking control of the specific plugins invoked is #13369, in the context of which the most likely workaround of \"just use a venv\" is discouraged. The following experiments are how I reached my suppositions regarding pytest 's behaviours. In all of them, I set PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 . - pytest_recording requires itself, httpbin , and mock to be enabled to run tests successfully. Due to this, in my devenv I create a test installation of pytest_recording in a tempdir, and add it to PYTHONPATH for testing. - Passing all the plugins via PYTEST_PLUGINS successfully loads them all - Passing them all via -p doesn't load pytest_recording - Trying",
+      "text_preview": "Difference between PYTEST_PLUGINS and -p unclear #### What's the problem this feature will solve? The documentation for -p and PYTEST_PLUGINS differs and appears incomplete. In particular (in all the below, PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 ): - Their relation is unclear -- do they conflict? My experiments (see below) suggest they do -- mixing both of them appears to only load the plugins specified with -p . - Their differences are unclear -- the same experiments suggest that for testing pytest plugins, only PYTEST_PLUGINS is suitable, whereas for general use -p can be used to specify plugins, ",
+      "true_label": "Documentation",
+      "raw_labels": "type: docs;topic: config",
+      "n_tokens": 456,
+      "length_bucket": "Very long (>256, truncated)",
+      "rnn": {
+        "pred": "Feature Request",
+        "confidence": 0.5773,
+        "correct": false,
+        "probs": {
+          "Bug Report": 0.009,
+          "Feature Request": 0.5773,
+          "Enhancement": 0.1205,
+          "Documentation": 0.2264,
+          "Question / Support": 0.0028,
+          "Performance": 0.0036,
+          "Testing": 0.0603
+        }
+      },
+      "lstm": {
+        "pred": "Question / Support",
+        "confidence": 0.5578,
+        "correct": false,
+        "probs": {
+          "Bug Report": 0.0071,
+          "Feature Request": 0.3851,
+          "Enhancement": 0.0028,
+          "Documentation": 0.0335,
+          "Question / Support": 0.5578,
+          "Performance": 0.0126,
+          "Testing": 0.001
+        }
+      },
+      "analysis": "Both models missed 'Documentation': RNN said 'Feature Request' (58%), LSTM said 'Question / Support' (56%). Raw GitHub labels were [type: docs;topic: config], so the category boundary may be ambiguous or the text lacks distinctive cues."
+    },
+    {
+      "group": "both_wrong",
+      "id": "fastapi/sqlmodel#399",
+      "url": "https://github.com/fastapi/sqlmodel/issues/399",
+      "repo": "fastapi/sqlmodel",
+      "title": "a very terribale bug",
+      "body": "### First Check ### Commit to Help ### Example Code <CODE> ### Description it can not response a result, a very strange phenomenon. At the command line, the request url has been regnized by fastapi,but can not into breakline. without any error info. finaly,i change the request method with post,it work. it is so unreasonable. It is worth mentioning that the way can work normally in other router file. ### Operating System Windows ### Operating System Details _No response_ ### SQLModel Version latest ### Python Version 3.10.5 ### Additional Context Consider that bugs are hard to reproduce,this is my demo url. about demo path: router/generate.py `@router.get(\"/list\",status_code=200) async def index(): with Session(engine) as session: list = session.exec(select(Config).offset(0).limit(100)).all() return list ` [ <URL> url)",
+      "text_preview": "a very terribale bug ### First Check ### Commit to Help ### Example Code <CODE> ### Description it can not response a result, a very strange phenomenon. At the command line, the request url has been regnized by fastapi,but can not into breakline. without any error info. finaly,i change the request method with post,it work. it is so unreasonable. It is worth mentioning that the way can work normally in other router file. ### Operating System Windows ### Operating System Details _No response_ ### SQLModel Version latest ### Python Version 3.10.5 ### Additional Context Consider that bugs are hard",
+      "true_label": "Question / Support",
+      "raw_labels": "question",
+      "n_tokens": 136,
+      "length_bucket": "Long (129 to 256)",
+      "rnn": {
+        "pred": "Bug Report",
+        "confidence": 0.6427,
+        "correct": false,
+        "probs": {
+          "Bug Report": 0.6427,
+          "Feature Request": 0.0002,
+          "Enhancement": 0.1711,
+          "Documentation": 0.0481,
+          "Question / Support": 0.0702,
+          "Performance": 0.0254,
+          "Testing": 0.0424
+        }
+      },
+      "lstm": {
+        "pred": "Bug Report",
+        "confidence": 0.9276,
+        "correct": false,
+        "probs": {
+          "Bug Report": 0.9276,
+          "Feature Request": 0.0017,
+          "Enhancement": 0.0008,
+          "Documentation": 0.0211,
+          "Question / Support": 0.0423,
+          "Performance": 0.003,
+          "Testing": 0.0035
+        }
+      },
+      "analysis": "Both models missed 'Question / Support': RNN said 'Bug Report' (64%), LSTM said 'Bug Report' (93%). Raw GitHub labels were [question], so the category boundary may be ambiguous or the text lacks distinctive cues."
+    },
+    {
+      "group": "both_wrong",
+      "id": "microsoft/vscode#152886",
+      "url": "https://github.com/microsoft/vscode/issues/152886",
+      "repo": "microsoft/vscode",
+      "title": "Execution gets progressively slower",
+      "body": "I think we should understand why execution time seems to get slower and slower the more cells there are. Check out this video, it looks as if things get slower and slower: ![Recording 2022-06-22 at 10 18 58]( <URL> _Originally posted by @bpasero in <URL>",
+      "text_preview": "Execution gets progressively slower I think we should understand why execution time seems to get slower and slower the more cells there are. Check out this video, it looks as if things get slower and slower: ![Recording 2022-06-22 at 10 18 58]( <URL> _Originally posted by @bpasero in <URL>",
+      "true_label": "Performance",
+      "raw_labels": "integration-test-failure;notebook;insiders-released;notebook-perf",
+      "n_tokens": 52,
+      "length_bucket": "Short (<=64 tokens)",
+      "rnn": {
+        "pred": "Documentation",
+        "confidence": 0.632,
+        "correct": false,
+        "probs": {
+          "Bug Report": 0.0049,
+          "Feature Request": 0.0176,
+          "Enhancement": 0.0204,
+          "Documentation": 0.632,
+          "Question / Support": 0.0486,
+          "Performance": 0.2754,
+          "Testing": 0.0011
+        }
+      },
+      "lstm": {
+        "pred": "Documentation",
+        "confidence": 0.546,
+        "correct": false,
+        "probs": {
+          "Bug Report": 0.0774,
+          "Feature Request": 0.0096,
+          "Enhancement": 0.0008,
+          "Documentation": 0.546,
+          "Question / Support": 0.2258,
+          "Performance": 0.1389,
+          "Testing": 0.0016
+        }
+      },
+      "analysis": "Both models missed 'Performance': RNN said 'Documentation' (63%), LSTM said 'Documentation' (55%). Raw GitHub labels were [integration-test-failure;notebook;insiders-released;notebook-perf], so the category boundary may be ambiguous or the text lacks distinctive cues."
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+ "source": "data/processed/test.csv (held out)",
+ "samples": [
+  {
+   "id": "numpy/numpy#2898",
+   "url": "https://github.com/numpy/numpy/issues/2898",
+   "repo": "numpy/numpy",
+   "title": "Stop mixing up integer and floating point overflow",
+   "body": "The integer arithmetic code in scalarmathmodule.c.src has overflow-detection logic in it. That's great. When it detects an overflow, the way it signals that is by calling npy_set_floatstatus_overflow() . That's not so great. Two problems: - Integer rollover is really not the same thing as floating point overflow. (I'm _much_ more worried about integer overflow for one thing, since it doesn't nicely go to inf , it just scrambles your data in some impossible to notice way.) - Setting and checking the float status bits is REALLY EXPENSIVE. Right now we set and check the float status bits on every scalar integer operation, and this makes those operations slower by _a factor of two_. So yeah, we shouldn't do that. Proposed solution: - Add a new arithmetic error condition, let's call it \"rollover\", which is specifically for integer overflow, and make the current \"overflow\" just be used for floats. (So this is a new argument to np.seterr, etc.) - Test and signal this condition using a new thread-local storage key, rather than the floating point status bits. (This should be much cheaper, though you know, double check this.) Python exports an undocumented C API for thread-local storage: <CODE> For our purposes, we'd do something like: <CODE>",
+   "true_label": "Feature Request",
+   "n_tokens": 216
+  },
+  {
+   "id": "fastapi/fastapi#2228",
+   "url": "https://github.com/fastapi/fastapi/issues/2228",
+   "repo": "fastapi/fastapi",
+   "title": "Questions should be encouraged to be posted on Stackoverflow",
+   "body": "Of the **open 345 issues** (at the time of writing) **219 are questions**. Since Github doesn't have a feature to moderate questions (upvote, downvote, close a question, etc) it can be hard to regulate quality in the repo. We could use Github Discussion (example usage by [vercel]( <URL> and [edgedb]( <URL> but for a large community like FastAPI it would be better if questions are redirected to Stack Overflow where questions quality can be regulated.",
+   "true_label": "Feature Request",
+   "n_tokens": 84
+  },
+  {
+   "id": "matplotlib/matplotlib#32467",
+   "url": "https://github.com/matplotlib/matplotlib/issues/32467",
+   "repo": "matplotlib/matplotlib",
+   "title": "[ENH]: Support JPEG XL output in savefig()",
+   "body": "### Problem Matplotlib does not natively support exporting figures in JPEG XL ( .jxl ) format. JPEG XL offers efficient lossless and lossy compression, high bit-depth support, and potentially smaller files than PNG or JPEG, making it attractive for scientific visualizations, particularly raster-heavy figures. Currently, users must rely on external conversion tools or additional processing steps. ### Proposed solution Add JPEG XL as an optional raster output format for savefig() , ideally using an existing backend such as imagecodecs or a Pillow JPEG XL plugin, without introducing a mandatory dependency. For example: <CODE> Ideally, the implementation would support lossless encoding by default, optional lossy compression settings, and appropriate metadata preservation.",
+   "true_label": "Feature Request",
+   "n_tokens": 113
+  },
+  {
+   "id": "pydantic/pydantic#8893",
+   "url": "https://github.com/pydantic/pydantic/issues/8893",
+   "repo": "pydantic/pydantic",
+   "title": "Wrong performance tip in the docs",
+   "body": "### Initial Checks ### Description > Use model_validate_json() not model_validate(json.loads(...)) [docs]( <URL> This statement is wrong, cause python's json and any other json-tool are more efficient than pydantic. To check it I got Telegram's [Update]( <URL> model from [aiogram]( <URL> based on pydantic. ### Example Code <CODE> #### Result <CODE> ### Python, Pydantic & OS Version <CODE>",
+   "true_label": "Documentation",
+   "n_tokens": 62
+  },
+  {
+   "id": "scikit-learn/scikit-learn#34900",
+   "url": "https://github.com/scikit-learn/scikit-learn/issues/34900",
+   "repo": "scikit-learn/scikit-learn",
+   "title": "Documentation: Incorrect description of statistic computed by MaxAbsScaler.partial_fit",
+   "body": "> [!WARNING] > This issue is not yet ready for a PR. If you are interested in contributing to scikit-learn, please have a look at our [contributing guidelines]( <URL> and in particular the sections for [new contributors]( <URL> and the [\"Needs triage\"]( <URL> label. ### Introduce yourself Hi, I’m Pradip, a Computer Engineering student and I’m currently learning and working with Python and machine learning. I use scikit-learn for learning and implementing machine learning algorithms and preprocessing techniques. While going through the MaxAbsScaler documentation and source code, I noticed a discrepancy in the partial_fit() docstring. I’m opening this issue to clarify the documentation and make it consistent with the actual implementation. ### Describe the issue linked to the documentation The X parameter description in MaxAbsScaler.partial_fit() currently states that the data is used to compute the **\"per-feature minimum and maximum\"**. However, MaxAbsScaler computes the **maximum absolute value** for each feature and stores it in max_abs_ . For example: <CODE> For the first feature: <CODE> MaxAbsScaler uses 3 as the scaling value. It does not use the minimum and maximum as separate statistics. The implementation reflects this: <CODE> Therefore, the current wording may confuse users into thinking that MaxAbsScaler computes and uses both the minimum and maximum values independently. This also appears inconsistent with the class-level documentation, which describes the scaler in terms of the **maximum absolute value**. I believe this is a documentation-only issue and does not require any change to the underlying algorithm. ### Suggest a potential alternative/fix I suggest updating the X parameter description in MaxAbsScaler.partial_fit() from: <CODE> to: <CODE> This would make the partial_fit() documentation accurately reflect the statistic computed by the implementation and remain consistent with the class-level documentation.",
+   "true_label": "Documentation",
+   "n_tokens": 303
+  },
+  {
+   "id": "matplotlib/matplotlib#28476",
+   "url": "https://github.com/matplotlib/matplotlib/issues/28476",
+   "repo": "matplotlib/matplotlib",
+   "title": "[Doc]: helping new contributors with choosing issues to work on ",
+   "body": "### Documentation Link <URL> ### Problem I have noticed comments on \"good first issues\" about pull requests (where people ask how they can help, and others respond with, this issue wouldn't be a good place to start because there's already a pull request), and have seen a trend of people starting multiple pull requests for the same issue instead of collaborating. I think it may be more efficient to include a section in the contribution section of the documentation about how to decide what issues to contribute to. ### Suggested improvement Include a section called \"Determining How to Contribute\" with some text along the lines of \"When determining what issues to work on, take steps to ensure that there is a reason to work on a particular issue. Read through the existing comments, click on links between comments, check for existing pull requests, and communicate with people who are already trying to solve the issue. Having multiple competing pull requests for the same issue stretches reviewer resources.\"",
+   "true_label": "Documentation",
+   "n_tokens": 173
+  },
+  {
+   "id": "fastapi/sqlmodel#537",
+   "url": "https://github.com/fastapi/sqlmodel/issues/537",
+   "repo": "fastapi/sqlmodel",
+   "title": "SQLModel doesn't recognize Relationship between models",
+   "body": "### First Check ### Commit to Help ### Example Code <CODE> ### Description I was following the docs for SQLModel. I'm using alembic for migrations, but also tried use just SQLModel.metadata.create_all(engine), didn't help. When I try to receive object from relationship between two SQLModels I get AttributeError (in my case: AttributeError: 'Task' object has no attribute 'project'). I seems to be very simple. Probably, I missed something, but I just can't release what is missed. I tried to use RelationshipProperty to define Relationship. It didn't help. So, does anyone else have anything like that? ### Operating System Linux ### Operating System Details _No response_ ### SQLModel Version 0.0.8 ### Python Version 3.10.9 ### Additional Context sqlalchemy 1.4.41 alembic 1.9.1",
+   "true_label": "Question / Support",
+   "n_tokens": 129
+  },
+  {
+   "id": "fastapi/fastapi#5683",
+   "url": "https://github.com/fastapi/fastapi/issues/5683",
+   "repo": "fastapi/fastapi",
+   "title": "about background task",
+   "body": "### First Check ### Commit to Help ### Example Code <CODE> ### Description I want to add data to Loaded after calling the task and get the data in the interface But we can't get it But the document says that if you need to access variables and objects from the same FastAPI app, or you need to perform small background tasks (like sending an email notification), you can simply just use. BackgroundTasks ![image]( <URL> ### Operating System Linux ### Operating System Details _No response_ ### FastAPI Version 0.86.0 ### Python Version 3.9 ### Additional Context _No response_",
+   "true_label": "Question / Support",
+   "n_tokens": 96
+  },
+  {
+   "id": "fastapi/sqlmodel#451",
+   "url": "https://github.com/fastapi/sqlmodel/issues/451",
+   "repo": "fastapi/sqlmodel",
+   "title": "n:m relation to self",
+   "body": "### First Check ### Commit to Help ### Example Code <CODE> ### Description I try to create an n:m relationship with the own model (e.g. user friendship from the example above). Is that even possible? or do i store just plain friend_ids: list[int] in the model? it feels like i need to pass some SQLAlchemy args there, but i tried for too many hours scouring the docs, which are not that easy to understand (SQLAlchemy) =( ### Operating System Linux ### Operating System Details kernel: 5.15.60-1-MANJARO ### SQLModel Version 0.0.8 ### Python Version 3.9.2 ### Additional Context _No response_",
+   "true_label": "Question / Support",
+   "n_tokens": 108
+  },
+  {
+   "id": "matplotlib/matplotlib#4880",
+   "url": "https://github.com/matplotlib/matplotlib/issues/4880",
+   "repo": "matplotlib/matplotlib",
+   "title": "LaTeX rendering is really slow",
+   "body": "When usetex=True plotting is a lot slower than the normal. I generated a simple testplot with some mathtex and timed the rendering time with usetex=True and usetex=False for both saving the plot and just displaying it: <CODE> Here are the measurements: - save pdf usetex=False : **351 ms** - save pdf usetex=True : **8.34 s** - display usetex=False : **39 ms** - display usetex=True : **38.3 ms** but it took approx. **7 s** until the plot was displayed My system is running Mac OS X 10.10.4, matplotlib 1.4.3 and the latest LaTeX version.",
+   "true_label": "Performance",
+   "n_tokens": 103
+  },
+  {
+   "id": "matplotlib/matplotlib#17176",
+   "url": "https://github.com/matplotlib/matplotlib/issues/17176",
+   "repo": "matplotlib/matplotlib",
+   "title": "Print figure using PS backend is needlessly slow",
+   "body": "### Bug report **Bug summary** PS Backend uses a highly inefficient stdlib's textwrap.fill to break the image content into lines of 128 characters (see [here]( <URL> Per comment in the code the string that's being divided into chunks, doesn't even contain whitespaces (it's output from .hex() ), so it's really about splitting it into equal chunks. There are faster ways of doing that, see below. **Code for reproduction** <CODE> **Actual outcome** <CODE> **Matplotlib version** * Operating system: Ubuntu 18.04 * Matplotlib version: 3.2.1 (pip installed) * Matplotlib backend ( print(matplotlib.get_backend()) ): ps * Python version: 3.6.9",
+   "true_label": "Performance",
+   "n_tokens": 105
+  },
+  {
+   "id": "scikit-learn/scikit-learn#35104",
+   "url": "https://github.com/scikit-learn/scikit-learn/issues/35104",
+   "repo": "scikit-learn/scikit-learn",
+   "title": "BUG `GridSearchCV(n_jobs=8)` is 10x to 50x slower than in 1.8 on many small tasks: every task pickles the whole callback context tree",
+   "body": "### Describe the bug and give evidence about its user-facing impact Since the callbacks API (#33322), a parallel GridSearchCV with many cheap fits is much slower than in 1.8. On a 2000-candidate grid on iris (10k fits of ~1 ms), n_jobs=8 takes ~3 s on 1.8.0 but 100-150 s on 1.9.1 and 24-67 s on main. That's much slower than n_jobs=1 (~9 s). No callback is registered. BaseSearchCV.fit creates one CallbackContext per (candidate, split) up front and passes one to each _fit_and_score task. subcontext registers the child in the parent's _children_map and sets child.parent , so pickling one task's context pickles its parent and every sibling. The pickled task grows linearly with the number of tasks: ~50 KB per task for 500 tasks, ~420 KB per task for 5000 tasks (measured on main by pickling the delayed arguments BaseSearchCV.fit builds). joblib pickles each batch separately, so the total pickling work is roughly (number of batches) x (number of tasks). Auto-batching hides part of it because a batch shares the pickle memo. With pre_dispatch=\"all\" (batches of one task) and refit=False , the search takes 290 s on main, and 4.6 s with the contexts left out of the tasks. ### Steps/Code to Reproduce <CODE> ### Expected Results Same as 1.8.0: <CODE> ### Actual Results 1.9.1: <CODE> n_jobs=8 varies a lot between runs: 100.6 s, 105.9 s and 151.1 s on 1.9.1, and 23.8 s, 31.9 s and 67.2 s on main. 1.8.0 is stable at 3.0-3.1 s. Intel Core Ultra 5 225H (14 cores), same Python and joblib for all three. ### Versions <CODE> ### Interest in fixing the bug No",
+   "true_label": "Performance",
+   "n_tokens": 332
+  },
+  {
+   "id": "scikit-learn/scikit-learn#34017",
+   "url": "https://github.com/scikit-learn/scikit-learn/issues/34017",
+   "repo": "scikit-learn/scikit-learn",
+   "title": "#33770 broke pyodide CI job",
+   "body": "> [!WARNING] > This issue is not yet ready for a PR. If you are interested in contributing to scikit-learn, please have a look at our [contributing guidelines]( <URL> and in particular the sections for [new contributors]( <URL> and the [\"Needs triage\"]( <URL> label. see <URL>",
+   "true_label": "Testing",
+   "n_tokens": 51
+  },
+  {
+   "id": "numpy/numpy#17617",
+   "url": "https://github.com/numpy/numpy/issues/17617",
+   "repo": "numpy/numpy",
+   "title": "ENH: Allow the use of type-aliases in the typing tests",
+   "body": "Mypys' string representation of certain types can get quite verbose, especially when larger Union s are involved. Ideally we should be able to use aliases when running the reveal tests, allowing us to keep things a bit more compact: <URL> For further reference: there is currently a mypy issue with a similar request, but who know when/if this will be implemented ( <URL>",
+   "true_label": "Testing",
+   "n_tokens": 73
+  },
+  {
+   "id": "pandas-dev/pandas#46643",
+   "url": "https://github.com/pandas-dev/pandas/issues/46643",
+   "repo": "pandas-dev/pandas",
+   "title": "Meta issue: CI refactoring",
+   "body": "As suggested here <URL> I'm going to maintain this meta issue for my CI PRs. I will update it with any PRs I'm opening, and whenever the following \"PR plan\" becomes more concrete. - <URL> - <URL> - <URL> - <URL> - <URL> - <URL> - <URL> - <URL> - <URL> - <URL> - <URL>",
+   "true_label": "Testing",
+   "n_tokens": 48
+  },
+  {
+   "id": "microsoft/vscode#353477",
+   "url": "https://github.com/microsoft/vscode/issues/353477",
+   "repo": "microsoft/vscode",
+   "title": "Restoring older sessions temporarily shows Auto efficiency while session loads",
+   "body": "/> Once the session history loads we see the correct model but the place holder model appears to be auto efficiency",
+   "true_label": "Bug Report",
+   "n_tokens": 30
+  },
+  {
+   "id": "pandas-dev/pandas#62937",
+   "url": "https://github.com/pandas-dev/pandas/issues/62937",
+   "repo": "pandas-dev/pandas",
+   "title": "BUG: rolling().corr() crash with time period",
+   "body": "### Pandas version checks ### Reproducible Example <CODE> ### Issue Description Rolling corr with wrong dimensions causes a crash, not a python exception. ### Expected Behavior Python exception or some result. ### Installed Versions INSTALLED VERSIONS ------------------ commit : 9c8bc3e55188c8aff37207a74f1dd144980b8874 python : 3.13.3 python-bits : 64 OS : Windows OS-release : 10 pandas : 2.3.3 numpy : 2.3.4 pytz : 2025.2 dateutil : 2.9.0.post0 pip : 25.0.1 Cython : None sphinx : None IPython : None adbc-driver-postgresql: None adbc-driver-sqlite : None bs4 : None blosc : None bottleneck : None dataframe-api-compat : None fastparquet : None fsspec : None html5lib : None hypothesis : None gcsfs : None jinja2 : None lxml.etree : None matplotlib : None numba : None numexpr : None odfpy : None openpyxl : None pandas_gbq : None psycopg2 : None pymysql : None pyarrow : None pyreadstat : None pytest : None python-calamine : None pyxlsb : None s3fs : None scipy : None sqlalchemy : None tables : None tabulate : None xarray : None xlrd : None xlsxwriter : None zstandard : None tzdata : 2025.2 qtpy : None pyqt5 : None",
+   "true_label": "Bug Report",
+   "n_tokens": 163
+  },
+  {
+   "id": "microsoft/vscode#341079",
+   "url": "https://github.com/microsoft/vscode/issues/341079",
+   "repo": "microsoft/vscode",
+   "title": "[Error] unhandlederror-Illegal value for `line`",
+   "body": "## Error Message <CODE> ` ## Stack Trace &nbsp;&nbsp;&nbsp;&nbsp;at xk._lineAt ([./src/vs/workbench/api/common/extHostDocumentData.ts:154:9]( <URL> &nbsp;&nbsp;&nbsp;&nbsp;at Object.change ([./src/vs/workbench/api/common/extHostDocumentData.ts:81:62]( <URL> &nbsp;&nbsp;&nbsp;&nbsp;at \\formulahendry.auto-rename-tag-0.1.10\\packages\\extension\\dist\\webpack: :317:44) [not deminified] &nbsp;&nbsp;&nbsp;&nbsp;at Kp.value ([./src/vs/workbench/api/common/extHost.api.impl.ts:296:15]( <URL> &nbsp;&nbsp;&nbsp;&nbsp;at T._deliver ([./src/vs/base/common/event.ts:1391:12]( <URL> &nbsp;&nbsp;&nbsp;&nbsp;at T._deliverQueue ([./src/vs/base/common/event.ts:1402:8]( <URL> &nbsp;&nbsp;&nbsp;&nbsp;at T.fire ([./src/vs/base/common/event.ts:1426:8]( <URL> &nbsp;&nbsp;&nbsp;&nbsp;at RP.$acceptModelChanged ([./src/vs/workbench/api/common/extHostDocuments.ts:196:28]( <URL> &nbsp;&nbsp;&nbsp;&nbsp;at r._doInvokeHandler ([./src/vs/common/rpcProtocol.ts:458:16]( <URL> &nbsp;&nbsp;&nbsp;&nbsp;at r._invokeHandler ([./src/vs/common/rpcProtocol.ts:443:31]( <URL> &nbsp;&nbsp;&nbsp;&nbsp;at r._receiveRequest ([./src/vs/common/rpcProtocol.ts:370:18]( <URL> &nbsp;&nbsp;&nbsp;&nbsp;at r._receiveOneMessage ([./src/vs/common/rpcProtocol.ts:297:9]( <URL> &nbsp;&nbsp;&nbsp;&nbsp;at Kp.value ([./src/vs/common/rpcProtocol.ts:159:56]( <URL> &nbsp;&nbsp;&nbsp;&nbsp;at T._deliver ([./src/vs/base/common/event.ts:1391:12]( <URL> &nbsp;&nbsp;&nbsp;&nbsp;at T.fire ([./src/vs/base/common/event.ts:1422:8]( <URL> &nbsp;&nbsp;&nbsp;&nbsp;at ks.fire ([./src/vs/base/parts/ipc/common/ipc.net.ts:658:18]( <URL> &nbsp;&nbsp;&nbsp;&nbsp;at Kp.value ([./src/vs/workbench/api/node/extensionHostProcess.ts:313:21]( <URL> &nbsp;&nbsp;&nbsp;&nbsp;at T._deliver ([./src/vs/base/common/event.ts:1391:12]( <URL> &nbsp;&nbsp;&nbsp;&nbsp;at T.fire ([./src/vs/base/common/event.ts:1422:8]( <URL> &nbsp;&nbsp;&nbsp;&nbsp;at ks.fire ([./src/vs/base/parts/ipc/common/ipc.net.ts:658:18]( <URL> Raw Stack Trace (minified) <CODE> ` ## Details | Property | Value | | --- | --- | | Bucket ID | [ 9b834db5-c5bc-5a7a-591e-2c453329aa78 ]( <URL> | | Version | 1.141.0 | | Commit | [ 2a59476c ]( <URL> | | Last Seen | Sun Oct 11 2026 23:59:36 GMT+0000 (Coordinated Universal Time) | | Platforms | Linux, Mac, Windows | | Product | VSCode | --- *This issue was automatically created from the VS Code Errors Dashboard*",
+   "true_label": "Bug Report",
+   "n_tokens": 396
+  },
+  {
+   "id": "python-poetry/poetry#2854",
+   "url": "https://github.com/python-poetry/poetry/issues/2854",
+   "repo": "python-poetry/poetry",
+   "title": "cli: improve messaging around usage errors ",
+   "body": "Right now if a cli user accidentally adds a wrong option or provides an incorect value, the error with the stack trace is ... rather intimidating. This should be improved by displaying a more useful message. The change actually might be required in clikit unfortunately. <CODE>",
+   "true_label": "Enhancement",
+   "n_tokens": 51
+  },
+  {
+   "id": "numpy/numpy#28921",
+   "url": "https://github.com/numpy/numpy/issues/28921",
+   "repo": "numpy/numpy",
+   "title": "numpy ndindex is slower than itertools alternative",
+   "body": "### Proposed new feature or change: I don't know if I am missing something, but numpy ndindex is underperforming over all input sizes here (I tried different ndims as well): <CODE>",
+   "true_label": "Enhancement",
+   "n_tokens": 37
+  },
+  {
+   "id": "pandas-dev/pandas#41071",
+   "url": "https://github.com/pandas-dev/pandas/issues/41071",
+   "repo": "pandas-dev/pandas",
+   "title": "CLN: merge formatting code from Styler.format with FloatFormatters",
+   "body": "Currently Styler.format has its own formatting logic, for example determining precision or na_rep, and replacing thousands or decimal symbols. Pandas DataFrame formatters have similar logic but noyt identical and are applied in different ways: For example: - FloatArrayFormatter doesn't have the thousands argument which is quite useful for Europeans. - the FloatArrayFormatter is vectorised but Styler does display_funcs element-wise (which it can't avoid for processing individual cell styles). This may make it difficult to refactor across module (unless the fomat_class was called element-wise) - it is difficult to replicate other parameters such as the escape_html (escape_latex) arguments in the same processing order to preserve features and the subset argument makes vectorisation difficult, in addition to item 2.",
+   "true_label": "Enhancement",
+   "n_tokens": 130
+  }
+ ]
+}
